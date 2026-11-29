@@ -46,6 +46,7 @@ export default function App() {
   const [aboutOpen, setAboutOpen] = useState<boolean>(false);
   const [adminOpen, setAdminOpen] = useState<boolean>(false);
   const [mapDrawerOpen, setMapDrawerOpen] = useState<boolean>(false);
+  const [syncBadge, setSyncBadge] = useState<'idle' | 'server' | 'local'>('idle');
   const [gameResults, setGameResults] = useState<Record<number, GameResult>>({});
   const [evalScore, setEvalScore] = useState<number | null>(null);
   const [evalCorrect, setEvalCorrect] = useState<number | null>(null);
@@ -134,9 +135,9 @@ export default function App() {
       pastStory.trim().length > 0;
     if (!hasActivity) return;
 
-    const timer = window.setTimeout(() => {
+    const timer = window.setTimeout(async () => {
       const now = new Date();
-      void syncStudentActivity({
+      const destination = await syncStudentActivity({
         id: studentSessionId,
         studentName: studentName.trim() || 'Time Explorer (Grade 8 Student)',
         studentClass: studentClass.trim() || '-',
@@ -166,6 +167,7 @@ export default function App() {
         }),
         updatedAtIso: now.toISOString(),
       });
+      setSyncBadge(destination);
     }, 350);
 
     return () => clearTimeout(timer);
@@ -336,6 +338,11 @@ export default function App() {
               <span className="font-mono-num text-xs font-bold text-slate-600 whitespace-nowrap">
                 {progressPercent}%
               </span>
+              {syncBadge === 'server' && (
+                <span className="hidden sm:inline-block text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-lg whitespace-nowrap">
+                  Synced ✓
+                </span>
+              )}
             </div>
 
             <div className="flex items-center gap-2">
@@ -446,6 +453,10 @@ export default function App() {
         {currentPage === 8 && <Page08NegativeQuestion onNext={() => navigateTo(9)} />}
         {currentPage === 9 && (
           <Page09GameZone
+            studentName={studentName}
+            onChangeStudentName={setStudentName}
+            studentClass={studentClass}
+            onChangeStudentClass={setStudentClass}
             gameResults={gameResults}
             onSaveGameResult={handleSaveGameResult}
             onNext={() => navigateTo(10)}

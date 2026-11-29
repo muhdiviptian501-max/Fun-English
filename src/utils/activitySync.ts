@@ -123,7 +123,7 @@ function mergeRecordsLocal(
 
 export async function syncStudentActivity(
   record: StudentActivityRecord
-): Promise<void> {
+): Promise<'server' | 'local'> {
   // Always save locally as immediate backup
   const local = readLocalRecords();
   const idx = local.findIndex((r) => r.id === record.id);
@@ -139,15 +139,17 @@ export async function syncStudentActivity(
   const mode = await detectBackendMode();
   if (mode === 'server') {
     try {
-      await fetch('/api/submissions', {
+      const res = await fetch('/api/submissions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(record),
       });
+      if (res.ok) return 'server';
     } catch {
       // Non-fatal network fallback
     }
   }
+  return 'local';
 }
 
 async function sha256Hex(text: string): Promise<string> {

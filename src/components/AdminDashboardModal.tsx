@@ -18,6 +18,8 @@ import {
   LogOut,
   KeyRound,
   Server,
+  Link2,
+  Check,
 } from 'lucide-react';
 import type { AdminStatusResponse, StudentActivityRecord } from '../types/activity';
 import { SchoolCrest } from './SchoolCrest';
@@ -76,6 +78,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
   const [showChangePasscode, setShowChangePasscode] = useState(false);
   const [newPasscode, setNewPasscode] = useState('');
   const [statusBanner, setStatusBanner] = useState<string | null>(null);
+  const [linkCopied, setLinkCopied] = useState(false);
 
   const importInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -122,6 +125,16 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
       active = false;
     };
   }, [isOpen]);
+
+  // Auto-refresh live student submissions every 5s while Admin Dashboard is open in server mode
+  useEffect(() => {
+    if (!isOpen || !isAuthenticated || status?.mode !== 'server') return;
+    const timer = window.setInterval(async () => {
+      const res = await fetchAllAdminSubmissions();
+      if (res.ok) setRecords(res.records);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isOpen, isAuthenticated, status?.mode]);
 
   const filteredRecords = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -312,9 +325,27 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {isAuthenticated && (
               <>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    soundEngine.playClick();
+                    try {
+                      await navigator.clipboard.writeText(window.location.origin);
+                      setLinkCopied(true);
+                      window.setTimeout(() => setLinkCopied(false), 2500);
+                    } catch {
+                      // Ignore clipboard errors
+                    }
+                  }}
+                  className="btn-3d btn-3d-gold px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  title="Copy app link to share with your students"
+                >
+                  {linkCopied ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
+                  <span>{linkCopied ? 'Link Copied!' : 'Copy Student Link'}</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {

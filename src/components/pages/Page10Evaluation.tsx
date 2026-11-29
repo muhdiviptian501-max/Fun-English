@@ -294,6 +294,26 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
       {/* Section 1: 20-Question Final Evaluation */}
       {!quizCompleted ? (
         <div className="card-3d rounded-3xl p-5 sm:p-8 space-y-5">
+          <div className="rounded-2xl bg-sky-50 border border-sky-200 p-3.5 flex flex-wrap items-center gap-3">
+            <span className="text-xs font-bold text-sky-900 shrink-0">
+              Student Identity:
+            </span>
+            <input
+              type="text"
+              value={studentName}
+              onChange={(e) => handleStudentNameEdit(e.target.value)}
+              placeholder="Your Full Name (e.g. Andi Pratama)"
+              className="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl bg-white border border-sky-200 focus:border-sky-500 focus:outline-none text-xs sm:text-sm font-semibold text-slate-900"
+            />
+            <input
+              type="text"
+              value={studentClass}
+              onChange={(e) => onChangeStudentClass(e.target.value)}
+              placeholder="Class (e.g. 8A)"
+              className="w-28 px-3 py-1.5 rounded-xl bg-white border border-sky-200 focus:border-sky-500 focus:outline-none text-xs sm:text-sm font-semibold text-slate-900 text-center"
+            />
+          </div>
+
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-xs font-bold text-orange-600 uppercase tracking-wider">
