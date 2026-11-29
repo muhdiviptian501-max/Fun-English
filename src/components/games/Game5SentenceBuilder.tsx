@@ -18,7 +18,6 @@ function scrambleWords(words: string[], seedOffset: number): WordToken[] {
     const j = Math.floor(Math.random() * (i + 1));
     [tokens[i], tokens[j]] = [tokens[j], tokens[i]];
   }
-  // Ensure it's not already identical if > 1 word
   if (tokens.map((t) => t.word).join(' ') === words.join(' ') && tokens.length > 1) {
     [tokens[0], tokens[1]] = [tokens[1], tokens[0]];
   }
@@ -105,12 +104,12 @@ export const Game5SentenceBuilder: React.FC<Game5Props> = ({ onComplete }) => {
             Game 5: Sentence Builder (Lego Sentences)
           </h3>
           <p className="text-xs sm:text-sm text-slate-600">
-            Petunjuk: Klik atau tarik blok kata acak untuk menyusun kalimat Positif, Negatif, atau Tanya yang benar! (5 misi)
+            Instructions: Click or drag the scrambled word blocks to build a correct Positive, Negative, or Question sentence! (5 missions)
           </p>
         </div>
         <div className="flex items-center gap-3">
           <span className="font-mono-num text-sm font-bold text-sky-800">
-            Misi: {challengeIdx + 1}/{GAME5_CHALLENGES.length} · Benar: {correctCount}
+            Mission: {challengeIdx + 1}/{GAME5_CHALLENGES.length} · Correct: {correctCount}
           </span>
           <button
             type="button"
@@ -118,7 +117,7 @@ export const Game5SentenceBuilder: React.FC<Game5Props> = ({ onComplete }) => {
             className="btn-3d btn-3d-white px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Ulangi</span>
+            <span>Replay</span>
           </button>
         </div>
       </div>
@@ -128,10 +127,10 @@ export const Game5SentenceBuilder: React.FC<Game5Props> = ({ onComplete }) => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Blocks className="w-5 h-5 text-orange-600" />
-              <span className="text-sm font-bold text-slate-900">{challenge.hintId}</span>
+              <span className="text-sm font-bold text-slate-900">{challenge.hintEn}</span>
             </div>
             <span className="text-xs font-bold text-sky-800 bg-sky-100 px-3 py-1 rounded-xl">
-              Tipe: {challenge.mode}
+              Type: {challenge.mode}
             </span>
           </div>
 
@@ -154,7 +153,7 @@ export const Game5SentenceBuilder: React.FC<Game5Props> = ({ onComplete }) => {
           >
             {placedTokens.length === 0 ? (
               <span className="text-xs sm:text-sm text-slate-500">
-                Klik atau tarik blok kata di bawah ke area ini untuk menyusun kalimat...
+                Click or drag word blocks below into this tray to build your sentence...
               </span>
             ) : (
               placedTokens.map((t) => (
@@ -163,7 +162,7 @@ export const Game5SentenceBuilder: React.FC<Game5Props> = ({ onComplete }) => {
                   type="button"
                   onClick={() => handleRemoveToken(t.uid)}
                   className="btn-3d btn-3d-gold px-4 py-2 rounded-xl text-sm sm:text-base font-bold cursor-pointer"
-                  title="Klik untuk mengembalikan blok"
+                  title="Click to return block"
                 >
                   {t.word}
                 </button>
@@ -196,7 +195,7 @@ export const Game5SentenceBuilder: React.FC<Game5Props> = ({ onComplete }) => {
                 onClick={handleCheckSentence}
                 className="btn-3d btn-3d-green px-5 py-2.5 rounded-xl text-sm font-bold disabled:opacity-45 cursor-pointer"
               >
-                Periksa Kalimat
+                Check Sentence
               </button>
               <button
                 type="button"
@@ -208,7 +207,7 @@ export const Game5SentenceBuilder: React.FC<Game5Props> = ({ onComplete }) => {
                 }}
                 className="btn-3d btn-3d-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold disabled:opacity-45 cursor-pointer"
               >
-                Bersihkan
+                Clear
               </button>
             </div>
 
@@ -218,7 +217,7 @@ export const Game5SentenceBuilder: React.FC<Game5Props> = ({ onComplete }) => {
                 onClick={handleNext}
                 className="btn-3d btn-3d-orange px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
               >
-                <span>{challengeIdx + 1 >= GAME5_CHALLENGES.length ? 'Lihat Hasil' : 'Misi Berikutnya'}</span>
+                <span>{challengeIdx + 1 >= GAME5_CHALLENGES.length ? 'View Result' : 'Next Mission'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             )}
@@ -226,12 +225,12 @@ export const Game5SentenceBuilder: React.FC<Game5Props> = ({ onComplete }) => {
 
           {checkedResult === 'wrong' && (
             <p className="text-xs sm:text-sm font-bold text-red-700">
-              Urutan kalimat belum tepat. Klik blok di kotak atas untuk menyusun ulang! (Ingat pola: Subject + Verb 2, atau Did / didn&apos;t + Verb 1)
+              Not quite in the right order yet. Click blocks in the tray to rearrange! (Pattern: Subject + Verb 2, or Did / didn&apos;t + Verb 1)
             </p>
           )}
           {checkedResult === 'correct' && (
             <p className="text-xs sm:text-sm font-bold text-emerald-700">
-              Luar biasa! Kalimat &ldquo;{challenge.correctSentence}&rdquo; tersusun dengan sempurna!
+              Awesome! &ldquo;{challenge.correctSentence}&rdquo; is built perfectly!
             </p>
           )}
         </div>
@@ -249,18 +248,18 @@ export const Game5SentenceBuilder: React.FC<Game5Props> = ({ onComplete }) => {
           </div>
           <div className="inline-flex items-center gap-2 text-emerald-300 font-bold text-sm">
             <CheckCircle2 className="w-5 h-5" />
-            <span>Misi 5 Selesai!</span>
+            <span>Mission 5 Complete!</span>
           </div>
-          <h4 className="text-2xl font-bold">Skor Akhir: {score} / 100</h4>
+          <h4 className="text-2xl font-bold">Final Score: {score} / 100</h4>
           <p className="text-xs sm:text-sm text-sky-200">
-            Kamu menyusun {correctCount} dari {GAME5_CHALLENGES.length} kalimat Lego dengan tepat!
+            You built {correctCount} out of {GAME5_CHALLENGES.length} Lego sentences accurately!
           </p>
           <button
             type="button"
             onClick={handleRestart}
             className="btn-3d btn-3d-orange px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
           >
-            Main Lagi
+            Play Again
           </button>
         </div>
       )}

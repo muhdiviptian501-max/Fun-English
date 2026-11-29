@@ -53,7 +53,6 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [quizCompleted, setQuizCompleted] = useState(evalScore !== null);
 
-  // Deep Learning Reflection states
   const [reflections, setReflections] = useState<string[]>([]);
   const [myPastStory, setMyPastStory] = useState('');
   const [storySaved, setStorySaved] = useState(false);
@@ -129,7 +128,7 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
     <div className="space-y-6 animate-pop-in">
       <GuideHelper
         messageEn="This is your Final Challenge! Answer all 20 questions carefully, reflect on your learning, and claim your Time Explorer Trophy!"
-        messageId="Inilah Tantangan Terakhir! Jawab seluruh 20 soal evaluasi dengan cermat, isi refleksi pengalaman belajarmu, dan raih Trofi serta Sertifikat Time Explorer!"
+        tipEn="Your final score and Explorer Certificate unlock as soon as you complete all 20 questions."
       />
 
       {/* Section 1: 20-Question Final Evaluation */}
@@ -138,15 +137,15 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-xs font-bold text-orange-600 uppercase tracking-wider">
-                Final Challenge · Evaluasi 20 Soal
+                Final Challenge · 20-Question Evaluation
               </p>
               <h2 className="text-2xl font-bold text-slate-900">
-                Uji Pemahaman Simple Past Tense
+                Test Your Simple Past Tense Mastery
               </h2>
             </div>
             <div className="text-right">
               <span className="font-mono-num text-sm font-bold text-sky-900 bg-sky-100 border border-sky-200 px-3.5 py-1.5 rounded-xl">
-                Soal {currentIdx + 1} / 20
+                Question {currentIdx + 1} / 20
               </span>
             </div>
           </div>
@@ -162,7 +161,7 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
             <div className="space-y-4">
               <div className="panel-navy-3d rounded-2xl p-5 sm:p-6 text-white space-y-2">
                 <p className="text-xs font-bold text-amber-300">
-                  Topik: {currentQ.category}
+                  Topic: {currentQ.category}
                 </p>
                 <p className="text-lg sm:text-xl font-bold leading-snug">
                   {currentIdx + 1}. {currentQ.question}
@@ -208,8 +207,8 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
                     <div className="text-xs sm:text-sm text-slate-900">
                       <p className="font-bold">
                         {selectedForCurrent === currentQ.correctAnswer
-                          ? 'Jawaban Benar!'
-                          : `Belum tepat. Kunci jawaban: ${currentQ.correctAnswer}`}
+                          ? 'Correct Answer!'
+                          : `Not quite. Correct answer: ${currentQ.correctAnswer}`}
                       </p>
                       <p className="text-slate-700 mt-0.5">{currentQ.explanation}</p>
                     </div>
@@ -221,7 +220,7 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
                     className="btn-3d btn-3d-orange px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shrink-0"
                   >
                     <span>
-                      {currentIdx + 1 >= 20 ? 'Selesai & Lihat Nilai' : 'Soal Berikutnya'}
+                      {currentIdx + 1 >= 20 ? 'Finish & View Score' : 'Next Question'}
                     </span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
@@ -253,10 +252,10 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold text-amber-300 uppercase tracking-wider">
-                      Hasil Evaluasi Akhir · You Are a Time Explorer!
+                      Evaluation Result · You Are a Time Explorer!
                     </p>
                     <h2 className="text-3xl sm:text-4xl font-bold mt-1">
-                      Nilai Akhir:{' '}
+                      Final Score:{' '}
                       <span className="font-mono-num text-amber-300">{displayScore}</span> / 100
                     </h2>
                   </div>
@@ -267,15 +266,15 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
                     className="btn-3d btn-3d-orange px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
-                    <span>Ulangi Kuis 20 Soal</span>
+                    <span>Retake 20-Question Quiz</span>
                   </button>
                 </div>
 
                 {Object.keys(answers).length === 20 && (
                   <p className="text-sm text-sky-100">
-                    Jawaban Benar:{' '}
-                    <strong className="font-mono-num">{correctCount}</strong> dari 20 soal
-                    (Rumus: ({correctCount} / 20) × 100 = {displayScore}).
+                    Correct Answers:{' '}
+                    <strong className="font-mono-num">{correctCount}</strong> out of 20 questions
+                    (Score = ({correctCount} / 20) × 100 = {displayScore}).
                   </p>
                 )}
 
@@ -283,28 +282,28 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
                   {[
                     {
                       name: 'Bronze Star',
-                      desc: 'Tahap Awal',
+                      desc: 'Starter Stage',
                       unlocked: hasBronze,
                       icon: Star,
                       color: 'text-amber-600',
                     },
                     {
                       name: 'Silver Star',
-                      desc: 'Nilai ≥ 70',
+                      desc: 'Score ≥ 70',
                       unlocked: hasSilver,
                       icon: Star,
                       color: 'text-slate-300',
                     },
                     {
                       name: 'Gold Star',
-                      desc: 'Nilai ≥ 85',
+                      desc: 'Score ≥ 85',
                       unlocked: hasGold,
                       icon: Award,
                       color: 'text-amber-300',
                     },
                     {
                       name: 'Explorer Trophy',
-                      desc: 'Tuntas Misi',
+                      desc: 'Mission Clear',
                       unlocked: hasTrophy,
                       icon: Trophy,
                       color: 'text-yellow-300',
@@ -344,17 +343,17 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="card-3d rounded-3xl p-6 space-y-4">
               <h3 className="text-xl font-bold text-slate-900">
-                Refleksi Pembelajaran Mendalam
+                Learning Reflection
               </h3>
               <p className="text-xs sm:text-sm text-slate-600">
-                Centang hal-hal yang sudah kamu kuasai setelah menjelajahi waktu:
+                Check the skills you have mastered on your time travel journey:
               </p>
               <div className="space-y-2.5">
                 {[
-                  'Saya memahami pengertian dan fungsi Simple Past Tense.',
-                  'Saya dapat menggunakan pola Subject + Verb 2 pada kalimat positif.',
-                  'Saya bisa membedakan Regular Verbs (+ed) dan Irregular Verbs.',
-                  'Saya ingat bahwa setelah did / didn’t harus memakai Verb 1.',
+                  'I understand the meaning and purpose of Simple Past Tense.',
+                  'I can use the Subject + Verb 2 pattern in positive sentences.',
+                  'I can tell the difference between Regular Verbs (+ed) and Irregular Verbs.',
+                  'I remember to always use Verb 1 after did or didn’t.',
                 ].map((item) => {
                   const checked = reflections.includes(item);
                   return (
@@ -382,10 +381,10 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
 
             <div className="card-3d rounded-3xl p-6 space-y-4">
               <h3 className="text-xl font-bold text-slate-900">
-                Meaningful Task: Ceritakan Pengalaman Masa Lalumu!
+                Meaningful Task: Share Your Own Past Story!
               </h3>
               <p className="text-xs sm:text-sm text-slate-600">
-                Tulis 1–2 kalimat Simple Past Tense tentang kegiatanmu kemarin atau liburan lalu:
+                Write 1–2 Simple Past Tense sentences about what you did yesterday or last weekend:
               </p>
               <textarea
                 rows={3}
@@ -394,7 +393,7 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
                   setMyPastStory(e.target.value);
                   setStorySaved(false);
                 }}
-                placeholder="Contoh: Yesterday, I played football with my friends. Last week, I ate ice cream."
+                placeholder="Example: Yesterday, I played football with my friends. Last week, I ate ice cream."
                 className="w-full p-3.5 rounded-2xl bg-sky-50 border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm font-medium text-slate-900"
               />
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -408,11 +407,11 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
                   }}
                   className="btn-3d btn-3d-blue px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
                 >
-                  Simpan & Dengarkan Ceritaku
+                  Save &amp; Listen to My Story
                 </button>
                 {storySaved && (
                   <span className="text-xs font-bold text-emerald-700">
-                    ✓ Hebat! Pengalamanmu tersimpan di Time Explorer Journal!
+                    ✓ Awesome! Your story is saved in your Time Explorer Journal!
                   </span>
                 )}
               </div>
@@ -443,7 +442,7 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
                   className="btn-3d btn-3d-blue px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Printer className="w-4 h-4" />
-                  <span>Cetak Sertifikat</span>
+                  <span>Print Certificate</span>
                 </button>
                 <button
                   type="button"
@@ -454,29 +453,29 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
                   className="btn-3d btn-3d-orange px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Download Paket .ZIP</span>
+                  <span>Download .ZIP</span>
                 </button>
               </div>
             </div>
 
             <div className="text-center space-y-3 py-2">
-              <p className="text-sm text-slate-600">Penghargaan ini diberikan kepada:</p>
+              <p className="text-sm text-slate-600">This award is proudly presented to:</p>
               <div className="max-w-md mx-auto no-print">
                 <input
                   type="text"
                   value={studentName}
                   onChange={(e) => onChangeStudentName(e.target.value)}
-                  placeholder="Ketik Nama Lengkap Siswa"
+                  placeholder="Enter Full Student Name"
                   className="w-full text-center px-4 py-2 rounded-xl bg-white border-2 border-amber-300 font-bold text-slate-900 text-lg focus:outline-none focus:border-sky-500"
                 />
               </div>
               <p className="text-3xl font-bold text-slate-900">
-                {studentName.trim() || 'Time Explorer (Siswa Kelas VIII)'}
+                {studentName.trim() || 'Time Explorer (Grade 8 Student)'}
               </p>
               <p className="text-sm text-slate-700 max-w-xl mx-auto">
-                Telah menyelesaikan petualangan belajar <strong>Simple Past Tense</strong> pada
-                Media Pembelajaran Interaktif <strong>ENGLISH IS FUN</strong> dengan perolehan nilai
-                evaluasi <strong className="font-mono-num text-orange-600">{displayScore}/100</strong>.
+                For successfully completing the <strong>Simple Past Tense</strong> adventure in{' '}
+                <strong>ENGLISH IS FUN</strong> with a final evaluation score of{' '}
+                <strong className="font-mono-num text-orange-600">{displayScore}/100</strong>.
               </p>
               <p className="text-base font-bold text-emerald-700 pt-1">
                 &ldquo;Keep Learning and Practice! You Can Do It!&rdquo;
@@ -484,7 +483,7 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-amber-200 pt-4 text-xs font-semibold text-slate-600">
-              <span>SMPN 5 Jember · Bahasa Inggris Kelas VIII</span>
+              <span>SMPN 5 Jember · Grade 8 English</span>
               <span>Designed by Azmi Viptian</span>
             </div>
           </div>

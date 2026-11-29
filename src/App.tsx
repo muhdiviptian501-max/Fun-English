@@ -45,7 +45,6 @@ export default function App() {
     }
   });
 
-  // Restore session progress
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -64,7 +63,6 @@ export default function App() {
     }
   }, []);
 
-  // Persist session progress
   useEffect(() => {
     try {
       localStorage.setItem(
@@ -228,7 +226,7 @@ export default function App() {
                 className="btn-3d btn-3d-white px-2.5 py-1 rounded-xl text-xs font-bold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
               >
                 <Map className="w-3.5 h-3.5 text-sky-700" />
-                <span>Peta</span>
+                <span>Map</span>
               </button>
               <button
                 type="button"
@@ -259,10 +257,10 @@ export default function App() {
                   setAboutOpen(true);
                 }}
                 className="btn-3d btn-3d-white px-2.5 py-1 rounded-xl text-xs font-bold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
-                title="Tentang & Download ZIP"
+                title="About & Download ZIP"
               >
                 <Info className="w-3.5 h-3.5 text-sky-700" />
-                <span>Info</span>
+                <span>About</span>
               </button>
             </div>
           </div>

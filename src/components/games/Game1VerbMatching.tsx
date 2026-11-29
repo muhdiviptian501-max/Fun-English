@@ -48,7 +48,7 @@ export const Game1VerbMatching: React.FC<Game1Props> = ({ onComplete }) => {
       const nextMatched = [...matchedIds, v1Id];
       setMatchedIds(nextMatched);
       setSelectedV1(null);
-      setFeedback({ ok: true, text: `Hebat! "${pair.v1} → ${pair.v2}" cocok!` });
+      setFeedback({ ok: true, text: `Great job! "${pair.v1} → ${pair.v2}" is a match!` });
       soundEngine.playCorrect();
       speakEnglish(`${pair.v1}, ${pair.v2}`);
 
@@ -61,7 +61,7 @@ export const Game1VerbMatching: React.FC<Game1Props> = ({ onComplete }) => {
     } else {
       setMistakes((m) => m + 1);
       setSelectedV1(null);
-      setFeedback({ ok: false, text: 'Belum cocok! Periksa lagi pasangan Verb 1 dan Verb 2-nya.' });
+      setFeedback({ ok: false, text: 'Not a match! Check the Verb 1 and Verb 2 pair carefully.' });
       soundEngine.playWrong();
     }
   };
@@ -80,16 +80,16 @@ export const Game1VerbMatching: React.FC<Game1Props> = ({ onComplete }) => {
       <div className="flex flex-wrap items-center justify-between gap-3 bg-sky-50 border border-sky-200 rounded-2xl p-4">
         <div>
           <h3 className="text-lg font-bold text-slate-900">
-            Game 1: Verb Matching (Pecah Balon Pasangan)
+            Game 1: Verb Matching (Balloon Pair Match)
           </h3>
           <p className="text-xs sm:text-sm text-slate-600">
-            Petunjuk: Klik atau tarik balon <strong>Verb 1</strong> (kiri) ke pasangan{' '}
-            <strong>Verb 2</strong> (kanan) yang tepat! (Total 8 pasangan)
+            Instructions: Click or drag a <strong>Verb 1</strong> balloon (left) to its matching{' '}
+            <strong>Verb 2</strong> partner (right)! (8 pairs total)
           </p>
         </div>
         <div className="flex items-center gap-3">
           <span className="font-mono-num text-sm font-bold text-sky-800">
-            Cocok: {matchedIds.length}/{totalPairs} · Skor: {score}
+            Matched: {matchedIds.length}/{totalPairs} · Score: {score}
           </span>
           <button
             type="button"
@@ -97,7 +97,7 @@ export const Game1VerbMatching: React.FC<Game1Props> = ({ onComplete }) => {
             className="btn-3d btn-3d-white px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Ulangi</span>
+            <span>Replay</span>
           </button>
         </div>
       </div>
@@ -118,7 +118,7 @@ export const Game1VerbMatching: React.FC<Game1Props> = ({ onComplete }) => {
         <div className="grid grid-cols-2 gap-4 sm:gap-8">
           {/* Verb 1 Balloons */}
           <div className="space-y-2.5">
-            <p className="text-xs font-bold text-slate-600 text-center">Verb 1 (Dasar)</p>
+            <p className="text-xs font-bold text-slate-600 text-center">Verb 1 (Base)</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {leftCards.map((item) => {
                 const isMatched = matchedIds.includes(item.id);
@@ -173,7 +173,7 @@ export const Game1VerbMatching: React.FC<Game1Props> = ({ onComplete }) => {
                         soundEngine.playClick();
                         setFeedback({
                           ok: false,
-                          text: 'Pilih dulu satu kartu Verb 1 di kolom kiri!',
+                          text: 'Pick a Verb 1 card on the left side first!',
                         });
                       }
                     }}
@@ -204,11 +204,11 @@ export const Game1VerbMatching: React.FC<Game1Props> = ({ onComplete }) => {
           </div>
           <div className="inline-flex items-center gap-2 text-emerald-300 font-bold text-sm">
             <CheckCircle2 className="w-5 h-5" />
-            <span>Misi 1 Selesai!</span>
+            <span>Mission 1 Complete!</span>
           </div>
-          <h4 className="text-2xl font-bold">Skor Akhir: {score} Poin</h4>
+          <h4 className="text-2xl font-bold">Final Score: {score} Points</h4>
           <p className="text-xs sm:text-sm text-sky-200">
-            Kamu berhasil mencocokkan semua 8 pasangan Verb 1 & Verb 2 dengan {mistakes} kesalahan.
+            You matched all 8 Verb 1 &amp; Verb 2 pairs with {mistakes} mistake(s).
           </p>
           <button
             type="button"
@@ -216,7 +216,7 @@ export const Game1VerbMatching: React.FC<Game1Props> = ({ onComplete }) => {
             className="btn-3d btn-3d-orange px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
-            <span>Main Lagi</span>
+            <span>Play Again</span>
           </button>
         </div>
       )}

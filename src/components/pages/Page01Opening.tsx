@@ -35,7 +35,7 @@ export const Page01Opening: React.FC<Page01OpeningProps> = ({
               <div className="text-xs sm:text-sm font-semibold text-slate-600">
                 <span>SMPN 5 Jember</span>
                 <span className="mx-2" aria-hidden="true">·</span>
-                <span>Bahasa Inggris Kelas VIII</span>
+                <span>Grade 8 English</span>
               </div>
             </div>
 
@@ -55,8 +55,8 @@ export const Page01Opening: React.FC<Page01OpeningProps> = ({
             </div>
 
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-xl">
-              Bergabunglah bersama Raka menjelajahi mesin waktu untuk memahami Simple Past Tense,
-              memainkan 5 misi permainan seru, dan meraih trofi Explorer!
+              Join Raka in the time machine to discover Simple Past Tense, play 5 exciting
+              learning games, and win the Time Explorer Trophy!
             </p>
 
             {/* Optional Explorer Name Input */}
@@ -65,14 +65,14 @@ export const Page01Opening: React.FC<Page01OpeningProps> = ({
                 htmlFor="explorer-name"
                 className="block text-xs font-bold text-slate-700 mb-1.5"
               >
-                Nama Penjelajah (untuk Sertifikat Akhir)
+                Explorer Name (for your Final Certificate)
               </label>
               <input
                 id="explorer-name"
                 type="text"
                 value={studentName}
                 onChange={(e) => onChangeStudentName(e.target.value)}
-                placeholder="Contoh: Andi Pratama (Kelas 8A)"
+                placeholder="Example: Andi Pratama (Class 8A)"
                 className="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm font-semibold text-slate-900 shadow-inner"
               />
             </div>
@@ -120,7 +120,7 @@ export const Page01Opening: React.FC<Page01OpeningProps> = ({
             <div className="pt-2 flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-600">
               <span>Designed by Azmi Viptian</span>
               <span aria-hidden="true">·</span>
-              <span>9 Materi Inti + 5 Permainan + 20 Soal Evaluasi</span>
+              <span>9 Core Lessons + 5 Games + 20-Question Quiz</span>
             </div>
           </div>
 
@@ -129,7 +129,7 @@ export const Page01Opening: React.FC<Page01OpeningProps> = ({
             <div className="relative rounded-3xl overflow-hidden border-4 border-amber-300 shadow-2xl bg-sky-100 aspect-video lg:aspect-[16/11]">
               <img
                 src={ASSETS.heroAdventure}
-                alt="3D Cartoon Time Machine Adventure with Indonesian Junior High School Explorer"
+                alt="3D Cartoon Time Machine Adventure with Junior High School Explorer"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
@@ -167,11 +167,11 @@ export const Page01Opening: React.FC<Page01OpeningProps> = ({
               <Sparkles className="w-8 h-8 text-amber-900" />
             </div>
             <h2 className="text-xl font-bold text-slate-900">
-              Akhiri atau Reset Sesi Belajar?
+              End or Reset Learning Session?
             </h2>
             <p className="text-sm text-slate-600">
-              Karena berjalan di browser, tombol EXIT akan mengakhiri sesi saat ini dan mereset skor
-              serta progres belajarmu agar siap digunakan oleh penjelajah berikutnya.
+              Clicking Reset Session will clear your current scores and progress so a new student
+              can start fresh from Page 01.
             </p>
             <div className="flex items-center justify-center gap-3 pt-2">
               <button
@@ -182,7 +182,7 @@ export const Page01Opening: React.FC<Page01OpeningProps> = ({
                 }}
                 className="btn-3d btn-3d-white px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
               >
-                Lanjut Belajar
+                Keep Learning
               </button>
               <button
                 type="button"
@@ -193,7 +193,7 @@ export const Page01Opening: React.FC<Page01OpeningProps> = ({
                 }}
                 className="btn-3d btn-3d-orange px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
               >
-                Reset Sesi
+                Reset Session
               </button>
             </div>
           </div>

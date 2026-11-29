@@ -11,13 +11,13 @@ interface Page07TimeExpressionsProps {
 const TIME_PICKER_CHECK = [
   {
     id: 'tc-1',
-    sentence: 'I played football ___ (hari sebelum hari ini).',
+    sentence: 'I played football ___ (the day before today).',
     answer: 'Yesterday',
     options: ['Yesterday', 'Last year', 'Tomorrow'],
   },
   {
     id: 'tc-2',
-    sentence: 'They went to Bali ___ (tahun sebelumnya).',
+    sentence: 'They went to Bali ___ (the previous year).',
     answer: 'Last year',
     options: ['Last week', 'Last year', 'Next year'],
   },
@@ -32,8 +32,8 @@ export const Page07TimeExpressions: React.FC<Page07TimeExpressionsProps> = ({ on
   return (
     <div className="space-y-6 animate-pop-in">
       <GuideHelper
-        messageEn="Time expressions help us know WHEN the action happened in the past! Click the calendar tabs below."
-        messageId="Keterangan waktu (Time Expressions) memberi tahu KAPAN kejadian lampau terjadi. Klik setiap kartu pada kalender waktu!"
+        messageEn="Time expressions tell us WHEN the action happened in the past! Click the calendar cards below."
+        tipEn="Past time expressions usually appear at the end or beginning of a Simple Past sentence."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -66,7 +66,7 @@ export const Page07TimeExpressions: React.FC<Page07TimeExpressionsProps> = ({ on
                 {activeTime.phrase}
               </p>
               <p className="text-base font-bold text-sky-700">
-                Arti: {activeTime.meaningId}
+                Meaning: {activeTime.meaningEn}
               </p>
               <p className="text-xs sm:text-sm text-slate-600">{activeTime.clue}</p>
 
@@ -90,7 +90,7 @@ export const Page07TimeExpressions: React.FC<Page07TimeExpressionsProps> = ({ on
           </div>
 
           <p className="text-xs text-sky-200 text-center">
-            Tip: Keterangan waktu lampau biasanya diletakkan di akhir atau awal kalimat Simple Past Tense.
+            Tip: Look for these time markers to recognize Simple Past Tense quickly.
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export const Page07TimeExpressions: React.FC<Page07TimeExpressionsProps> = ({ on
         <div className="lg:col-span-6 space-y-5 flex flex-col justify-between">
           <div className="card-3d rounded-3xl p-5 sm:p-6 space-y-3">
             <h3 className="text-lg font-bold text-slate-900">
-              5 Keterangan Waktu Wajib
+              5 Core Past Time Expressions
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {TIME_EXPRESSIONS.map((item, idx) => (
@@ -115,7 +115,7 @@ export const Page07TimeExpressions: React.FC<Page07TimeExpressionsProps> = ({ on
                   }`}
                 >
                   <p className="text-base font-bold">{item.phrase}</p>
-                  <p className="text-xs opacity-80">{item.meaningId}</p>
+                  <p className="text-xs opacity-80">{item.meaningEn}</p>
                 </button>
               ))}
             </div>
@@ -124,7 +124,7 @@ export const Page07TimeExpressions: React.FC<Page07TimeExpressionsProps> = ({ on
           {/* Mini Time Detective Practice */}
           <div className="card-3d rounded-3xl p-5 sm:p-6 space-y-3">
             <h3 className="text-lg font-bold text-slate-900">
-              Latihan Cepat: Pilih Time Expression
+              Quick Check: Choose the Right Time Expression
             </h3>
             {TIME_PICKER_CHECK.map((q) => {
               const chosen = checkState[q.id];
@@ -140,7 +140,7 @@ export const Page07TimeExpressions: React.FC<Page07TimeExpressionsProps> = ({ on
                         }`}
                       >
                         {isOk && <CheckCircle2 className="w-3.5 h-3.5" />}
-                        {isOk ? 'Benar!' : 'Kurang tepat'}
+                        {isOk ? 'Correct!' : 'Try again'}
                       </span>
                     )}
                   </div>
@@ -178,7 +178,7 @@ export const Page07TimeExpressions: React.FC<Page07TimeExpressionsProps> = ({ on
               }}
               className="btn-3d btn-3d-orange w-full py-3 rounded-2xl text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer mt-2"
             >
-              <span>Lanjut ke Negative & Question</span>
+              <span>Next: Negative & Question</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

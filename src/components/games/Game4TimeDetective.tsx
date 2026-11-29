@@ -55,15 +55,15 @@ export const Game4TimeDetective: React.FC<Game4Props> = ({ onComplete }) => {
       <div className="flex flex-wrap items-center justify-between gap-3 bg-sky-50 border border-sky-200 rounded-2xl p-4">
         <div>
           <h3 className="text-lg font-bold text-slate-900">
-            Game 4: Time Detective (Detektif Waktu)
+            Game 4: Time Detective
           </h3>
           <p className="text-xs sm:text-sm text-slate-600">
-            Petunjuk: Baca petunjuk konteks waktu, lalu pilih keterangan waktu Simple Past yang sesuai! (5 kasus)
+            Instructions: Read the detective clue, then pick the matching Simple Past time expression! (5 cases)
           </p>
         </div>
         <div className="flex items-center gap-3">
           <span className="font-mono-num text-sm font-bold text-sky-800">
-            Kasus: {qIndex + 1}/{GAME4_QUESTIONS.length} · Benar: {correctCount}
+            Case: {qIndex + 1}/{GAME4_QUESTIONS.length} · Solved: {correctCount}
           </span>
           <button
             type="button"
@@ -71,7 +71,7 @@ export const Game4TimeDetective: React.FC<Game4Props> = ({ onComplete }) => {
             className="btn-3d btn-3d-white px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Ulangi</span>
+            <span>Replay</span>
           </button>
         </div>
       </div>
@@ -81,9 +81,9 @@ export const Game4TimeDetective: React.FC<Game4Props> = ({ onComplete }) => {
           <div className="panel-navy-3d rounded-2xl p-5 text-white space-y-2">
             <div className="inline-flex items-center gap-2 text-amber-300 text-xs font-bold">
               <Search className="w-4 h-4" />
-              <span>Clue / Petunjuk Detektif:</span>
+              <span>Detective Clue:</span>
             </div>
-            <p className="text-sm sm:text-base text-sky-100">{current.contextId}</p>
+            <p className="text-sm sm:text-base text-sky-100">{current.contextEn}</p>
             <p className="text-xl sm:text-2xl font-bold pt-1">
               {current.promptEn.replace('___', selected ?? '________')}
             </p>
@@ -114,7 +114,7 @@ export const Game4TimeDetective: React.FC<Game4Props> = ({ onComplete }) => {
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 animate-pop-in">
               <div className="text-xs sm:text-sm text-slate-900">
                 <strong className={selected === current.answer ? 'text-emerald-700' : 'text-red-700'}>
-                  {selected === current.answer ? 'Kasus Terpecahkan! ' : 'Kurang tepat! '}
+                  {selected === current.answer ? 'Case Solved! ' : 'Not quite! '}
                 </strong>
                 <span>{current.explanation}</span>
               </div>
@@ -123,7 +123,7 @@ export const Game4TimeDetective: React.FC<Game4Props> = ({ onComplete }) => {
                 onClick={handleNext}
                 className="btn-3d btn-3d-orange px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
               >
-                <span>{qIndex + 1 >= GAME4_QUESTIONS.length ? 'Lihat Hasil' : 'Kasus Berikutnya'}</span>
+                <span>{qIndex + 1 >= GAME4_QUESTIONS.length ? 'View Result' : 'Next Case'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -143,18 +143,18 @@ export const Game4TimeDetective: React.FC<Game4Props> = ({ onComplete }) => {
           </div>
           <div className="inline-flex items-center gap-2 text-emerald-300 font-bold text-sm">
             <CheckCircle2 className="w-5 h-5" />
-            <span>Misi 4 Selesai!</span>
+            <span>Mission 4 Complete!</span>
           </div>
-          <h4 className="text-2xl font-bold">Skor Akhir: {score} / 100</h4>
+          <h4 className="text-2xl font-bold">Final Score: {score} / 100</h4>
           <p className="text-xs sm:text-sm text-sky-200">
-            Kamu memecahkan {correctCount} dari {GAME4_QUESTIONS.length} kasus waktu lampau!
+            You solved {correctCount} out of {GAME4_QUESTIONS.length} time detective cases!
           </p>
           <button
             type="button"
             onClick={handleRestart}
             className="btn-3d btn-3d-orange px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
           >
-            Main Lagi
+            Play Again
           </button>
         </div>
       )}

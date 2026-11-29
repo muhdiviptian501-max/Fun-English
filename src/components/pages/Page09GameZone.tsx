@@ -21,11 +21,11 @@ interface Page09GameZoneProps {
 }
 
 const GAME_TABS = [
-  { id: 1, label: '1. Verb Matching', short: 'Pecah Balon' },
+  { id: 1, label: '1. Verb Matching', short: 'Balloon Match' },
   { id: 2, label: '2. Regular/Irregular', short: 'Group Sort' },
-  { id: 3, label: '3. Complete Sentence', short: 'Isi Kalimat' },
-  { id: 4, label: '4. Time Detective', short: 'Detektif Waktu' },
-  { id: 5, label: '5. Sentence Builder', short: 'Lego Kalimat' },
+  { id: 3, label: '3. Complete Sentence', short: 'Fill the Blank' },
+  { id: 4, label: '4. Time Detective', short: 'Time Clues' },
+  { id: 5, label: '5. Sentence Builder', short: 'Lego Blocks' },
 ];
 
 export const Page09GameZone: React.FC<Page09GameZoneProps> = ({
@@ -42,7 +42,7 @@ export const Page09GameZone: React.FC<Page09GameZoneProps> = ({
     <div className="space-y-6 animate-pop-in">
       <GuideHelper
         messageEn="Welcome to the Game Zone! Complete all 5 interactive missions to collect Explorer Stars!"
-        messageId="Selamat datang di Game Zone! Mainkan dan selesaikan ke-5 permainan interaktif di bawah ini untuk mengumpulkan Bintang Penjelajah!"
+        tipEn="Select any game tab below to play and earn up to 3 stars per mission."
       />
 
       {/* Game Zone Summary & Mission Selector */}
@@ -55,7 +55,7 @@ export const Page09GameZone: React.FC<Page09GameZoneProps> = ({
             <div>
               <h2 className="text-2xl font-bold text-white">Game Zone — Let&apos;s Play!</h2>
               <p className="text-xs sm:text-sm text-sky-200">
-                Misi Selesai: {completedCount}/5 · Total Bintang: {totalStars}/15
+                Missions Completed: {completedCount}/5 · Total Stars: {totalStars}/15
               </p>
             </div>
           </div>
@@ -68,7 +68,7 @@ export const Page09GameZone: React.FC<Page09GameZoneProps> = ({
             }}
             className="btn-3d btn-3d-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
           >
-            <span>Lanjut ke Evaluasi 20 Soal</span>
+            <span>Go to Final Evaluation (20 Questions)</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

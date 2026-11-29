@@ -18,8 +18,8 @@ export const Page02Objectives: React.FC<Page02ObjectivesProps> = ({
   return (
     <div className="space-y-6 animate-pop-in">
       <GuideHelper
-        messageEn="Welcome aboard! Check our 10 learning goals and the adventure map before we start!"
-        messageId="Selamat datang! Yuk lihat 10 tujuan belajar dan peta petualangan kita sebelum memulai perjalanan ke masa lalu!"
+        messageEn="Welcome aboard! Check our 10 learning goals and the adventure map before we travel into the past!"
+        tipEn="You can follow the pages in order or click any stop on the Adventure Map below."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -34,7 +34,7 @@ export const Page02Objectives: React.FC<Page02ObjectivesProps> = ({
                 Get Ready to Explore — Learning Objectives
               </h2>
               <p className="text-xs sm:text-sm text-slate-600">
-                Tujuan Pembelajaran Bahasa Inggris Kelas VIII · Simple Past Tense
+                Grade 8 English Learning Goals · Simple Past Tense
               </p>
             </div>
           </div>
@@ -60,25 +60,25 @@ export const Page02Objectives: React.FC<Page02ObjectivesProps> = ({
             <div className="flex items-center gap-2.5">
               <MousePointerClick className="w-5 h-5 text-amber-300" />
               <h3 className="text-xl font-bold text-amber-300">
-                Petunjuk Penggunaan MPI
+                How to Use This App
               </h3>
             </div>
             <ul className="space-y-3 text-sm text-sky-100">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
-                <span>Ikuti halaman 01 hingga 10 secara berurutan atau klik langsung pada Peta Perjalanan.</span>
+                <span>Follow Pages 01 to 10 step by step or jump directly from the Adventure Map.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
-                <span>Klik tombol <strong>Listen / Speaker</strong> pada kata kerja dan contoh kalimat untuk mendengar pelafalan Bahasa Inggris.</span>
+                <span>Click the <strong>Listen / Speaker</strong> button on verbs and example sentences to hear pronunciation.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
-                <span>Mainkan seluruh <strong>5 Game Interaktif</strong> di Game Zone untuk mengumpulkan Bintang Penjelajah.</span>
+                <span>Complete all <strong>5 Interactive Games</strong> in the Game Zone to collect Explorer Stars.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
-                <span>Selesaikan <strong>20 Soal Evaluasi</strong> di halaman terakhir untuk meraih Trofi dan Sertifikat.</span>
+                <span>Finish the <strong>20-Question Final Evaluation</strong> on Page 10 to unlock your Trophy and Certificate.</span>
               </li>
             </ul>
 
@@ -90,7 +90,7 @@ export const Page02Objectives: React.FC<Page02ObjectivesProps> = ({
               }}
               className="btn-3d btn-3d-orange w-full py-3.5 rounded-2xl text-base font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>Mulai Petualangan (Halaman 03)</span>
+              <span>Start Adventure (Page 03)</span>
               <ArrowRight className="w-5 h-5" />
             </button>
           </div>
@@ -103,11 +103,11 @@ export const Page02Objectives: React.FC<Page02ObjectivesProps> = ({
           <div className="flex items-center gap-2.5">
             <MapPin className="w-5 h-5 text-orange-600" />
             <h3 className="text-xl font-bold text-slate-900">
-              ENGLISH IS FUN — Peta Perjalanan Belajar (10 Tahap)
+              ENGLISH IS FUN — Learning Journey Map (10 Stages)
             </h3>
           </div>
           <span className="text-xs font-semibold text-slate-600">
-            Klik tahap mana saja untuk berpindah halaman
+            Click any stage card to jump directly to that page
           </span>
         </div>
 
@@ -138,7 +138,7 @@ export const Page02Objectives: React.FC<Page02ObjectivesProps> = ({
                   {isDone && <CheckCircle2 className="w-4 h-4 shrink-0" />}
                 </div>
                 <p className="text-sm font-bold leading-tight truncate">{stop.title}</p>
-                <p className="text-xs opacity-85 truncate mt-0.5">{stop.indonesianHint}</p>
+                <p className="text-xs opacity-85 truncate mt-0.5">{stop.description}</p>
               </button>
             );
           })}

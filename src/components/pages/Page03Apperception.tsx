@@ -11,7 +11,7 @@ interface Page03ApperceptionProps {
 interface StoryFrame {
   timeRange: string;
   captionEn: string;
-  captionId: string;
+  noteEn: string;
   image: string;
   highlightVerb: string;
 }
@@ -20,28 +20,28 @@ const STORY_FRAMES: StoryFrame[] = [
   {
     timeRange: '00:00 – 00:09 · Morning Time Machine',
     captionEn: 'Yesterday morning, Raka opened his golden time-travel diary.',
-    captionId: 'Kemarin pagi, Raka membuka buku catatan penjelajah waktunya.',
+    noteEn: 'Notice the past verb "opened" and time word "Yesterday morning".',
     image: ASSETS.heroAdventure,
     highlightVerb: 'opened',
   },
   {
     timeRange: '00:09 – 00:18 · Afternoon at School',
     captionEn: 'After school, he played football with his friends on the field.',
-    captionId: 'Sepulang sekolah, ia bermain sepak bola bersama teman-temannya di lapangan.',
+    noteEn: 'Playing football happened yesterday afternoon — a completed past action.',
     image: ASSETS.footballScene,
     highlightVerb: 'played',
   },
   {
     timeRange: '00:18 – 00:27 · Cozy Cafe Break',
     captionEn: 'Later, his sister Dina ate colorful ice cream at the cozy cafe.',
-    captionId: 'Setelah itu, adiknya Dina makan es krim warna-warni di kafe.',
+    noteEn: '"Ate" is the past form of "eat" for something she enjoyed earlier.',
     image: ASSETS.iceCreamScene,
     highlightVerb: 'ate',
   },
   {
     timeRange: '00:27 – 00:36 · Memory of Bali',
     captionEn: 'And last year, their whole class went to Bali together!',
-    captionId: 'Dan tahun lalu, seluruh kelas mereka pergi berwisata ke Bali bersama!',
+    noteEn: '"Went" is the past form of "go", paired with "last year".',
     image: ASSETS.baliScene,
     highlightVerb: 'went',
   },
@@ -76,7 +76,6 @@ export const Page03Apperception: React.FC<Page03ApperceptionProps> = ({ onNext }
     return () => clearInterval(timer);
   }, [isPlaying]);
 
-  // Speak caption gently when frame changes while playing
   useEffect(() => {
     if (isPlaying && elapsed % 9 === 0 && elapsed < TOTAL_SECONDS) {
       speakEnglish(STORY_FRAMES[Math.floor(elapsed / 9)].captionEn);
@@ -109,8 +108,8 @@ export const Page03Apperception: React.FC<Page03ApperceptionProps> = ({ onNext }
   return (
     <div className="space-y-6 animate-pop-in">
       <GuideHelper
-        messageEn="Watch this 36-second story about yesterday, then think about your own activities!"
-        messageId="Tonton animasi cerita berdurasi 36 detik tentang kejadian kemarin, lalu ceritakan aktivitasmu sendiri sebelum kita masuk ke rumus!"
+        messageEn="Watch this 36-second story about yesterday, then share your own past activities!"
+        tipEn="Pay close attention to the highlighted action words (opened, played, ate, went)."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -123,7 +122,7 @@ export const Page03Apperception: React.FC<Page03ApperceptionProps> = ({ onNext }
               </div>
               <div>
                 <h2 className="text-xl font-bold text-slate-900">
-                  Discover the Past · Animasi Cerita (36 Detik)
+                  Discover the Past · Animated Story (36 Seconds)
                 </h2>
                 <p className="text-xs text-slate-600">{currentFrame.timeRange}</p>
               </div>
@@ -166,7 +165,7 @@ export const Page03Apperception: React.FC<Page03ApperceptionProps> = ({ onNext }
               <p className="text-base sm:text-lg font-bold leading-snug">
                 {currentFrame.captionEn}
               </p>
-              <p className="text-xs sm:text-sm text-sky-200">{currentFrame.captionId}</p>
+              <p className="text-xs sm:text-sm text-sky-200">{currentFrame.noteEn}</p>
             </div>
           </div>
 
@@ -222,7 +221,7 @@ export const Page03Apperception: React.FC<Page03ApperceptionProps> = ({ onNext }
           </div>
         </div>
 
-        {/* Right: 3 Starter Questions (Apersepsi) */}
+        {/* Right: 3 Starter Questions */}
         <div className="lg:col-span-5 card-3d rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
@@ -231,10 +230,10 @@ export const Page03Apperception: React.FC<Page03ApperceptionProps> = ({ onNext }
               </div>
               <div>
                 <h3 className="text-xl font-bold text-slate-900">
-                  Pertanyaan Pemantik
+                  Warm-Up Questions
                 </h3>
                 <p className="text-xs text-slate-600">
-                  Jawab pertanyaan singkat tentang pengalamanmu sebelum belajar rumus!
+                  Think and answer these questions about your real past experiences!
                 </p>
               </div>
             </div>
@@ -267,7 +266,7 @@ export const Page03Apperception: React.FC<Page03ApperceptionProps> = ({ onNext }
                 type="text"
                 value={ansQ1}
                 onChange={(e) => setAnsQ1(e.target.value)}
-                placeholder="Atau ketik jawabanmu di sini..."
+                placeholder="Or type your own answer here..."
                 className="w-full px-3 py-1.5 rounded-xl bg-white border border-sky-200 text-xs font-medium focus:outline-none focus:border-sky-500"
               />
             </div>
@@ -300,7 +299,7 @@ export const Page03Apperception: React.FC<Page03ApperceptionProps> = ({ onNext }
                 type="text"
                 value={ansQ2}
                 onChange={(e) => setAnsQ2(e.target.value)}
-                placeholder="Atau ketik tempat yang kamu kunjungi..."
+                placeholder="Or type the place you visited..."
                 className="w-full px-3 py-1.5 rounded-xl bg-white border border-sky-200 text-xs font-medium focus:outline-none focus:border-sky-500"
               />
             </div>
@@ -345,7 +344,7 @@ export const Page03Apperception: React.FC<Page03ApperceptionProps> = ({ onNext }
             {answeredCount > 0 && (
               <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>Bagus! Kamu sudah berbagi {answeredCount}/3 pengalaman masa lalumu.</span>
+                <span>Awesome! You shared {answeredCount}/3 of your past experiences.</span>
               </div>
             )}
             <button
@@ -356,7 +355,7 @@ export const Page03Apperception: React.FC<Page03ApperceptionProps> = ({ onNext }
               }}
               className="btn-3d btn-3d-blue w-full py-3 rounded-2xl text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>Lanjut ke Materi: Pengertian & Contoh</span>
+              <span>Next: Definition & Examples</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

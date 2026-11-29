@@ -59,10 +59,10 @@ export const AboutModal: React.FC<AboutModalProps> = ({
             <SchoolCrest customLogoUrl={customLogoUrl} size="lg" />
             <div>
               <h2 id="about-modal-title" className="text-2xl font-bold text-slate-900">
-                ENGLISH IS FUN – About MPI
+                ENGLISH IS FUN – About This App
               </h2>
               <p className="text-sm text-slate-600">
-                Bahasa Inggris Kelas VIII SMP · SMPN 5 Jember · Designed by Azmi Viptian
+                Grade 8 English · SMPN 5 Jember · Designed by Azmi Viptian
               </p>
             </div>
           </div>
@@ -82,9 +82,9 @@ export const AboutModal: React.FC<AboutModalProps> = ({
         {/* School Logo Customizer */}
         <div className="rounded-2xl bg-sky-50 border border-sky-200 p-4 mb-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-bold text-slate-900">Logo SMPN 5 Jember</p>
+            <p className="text-sm font-bold text-slate-900">SMPN 5 Jember School Logo</p>
             <p className="text-xs text-slate-600">
-              Gunakan emblem bawaan atau unggah file logo resmi sekolah Anda (PNG/JPG).
+              Use the built-in crest or upload your official school logo image (PNG/JPG).
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -127,7 +127,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
           <div className="flex items-center gap-2 mb-3">
             <BookOpen className="w-5 h-5 text-amber-300" />
             <h3 className="text-lg font-bold text-amber-300">
-              9 Bagian Materi Inti Simple Past Tense
+              9 Core Lessons of Simple Past Tense
             </h3>
           </div>
           <ul className="space-y-2 text-xs sm:text-sm text-sky-100">
@@ -144,10 +144,10 @@ export const AboutModal: React.FC<AboutModalProps> = ({
         <div className="rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <p className="text-sm font-bold text-slate-900">
-              Paket Dokumentasi Storyboard & Panduan Offline (.ZIP)
+              Storyboard, User Guide & Offline Reference (.ZIP)
             </p>
             <p className="text-xs text-slate-700 mt-0.5">
-              Berisi Storyboard 10 Halaman, Panduan Guru & Siswa, dan Ringkasan Materi HTML Offline.
+              Includes the 10-page Storyboard, Teacher & Student Guide, and an Offline HTML Study Sheet.
             </p>
           </div>
           <button

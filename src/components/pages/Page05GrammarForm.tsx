@@ -32,7 +32,7 @@ export const Page05GrammarForm: React.FC<Page05GrammarFormProps> = ({ onNext }) 
     <div className="space-y-6 animate-pop-in">
       <GuideHelper
         messageEn="In positive sentences, we use Subject + Verb 2 + Object. Watch how Verb 1 transforms into Verb 2!"
-        messageId="Pada kalimat positif Simple Past Tense, rumusnya adalah Subject + Verb 2 (+ Object). Coba klik animasi perubahan Verb 1 menjadi Verb 2 di bawah ini!"
+        tipEn="Verb 2 stays the exact same for every subject (I, You, We, They, He, She)."
       />
 
       {/* Formula Highlight */}
@@ -43,11 +43,11 @@ export const Page05GrammarForm: React.FC<Page05GrammarFormProps> = ({ onNext }) 
               GRAMMAR ZONE · THE FORM (POSITIVE SENTENCE)
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">
-              Pola Kalimat Positif Simple Past Tense
+              Positive Simple Past Tense Formula
             </h2>
           </div>
           <span className="text-xs font-semibold text-sky-200">
-            Berlaku sama untuk semua subjek (I, You, We, They, He, She, It)
+            Same form for all subjects (I, You, We, They, He, She, It)
           </span>
         </div>
 
@@ -76,7 +76,7 @@ export const Page05GrammarForm: React.FC<Page05GrammarFormProps> = ({ onNext }) 
         <div className="lg:col-span-7 card-3d rounded-3xl p-6 space-y-5">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <h3 className="text-xl font-bold text-slate-900">
-              Animasi Perubahan Verb 1 → Verb 2
+              Verb 1 → Verb 2 Transformation Lab
             </h3>
             <button
               type="button"
@@ -84,7 +84,7 @@ export const Page05GrammarForm: React.FC<Page05GrammarFormProps> = ({ onNext }) 
               className="btn-3d btn-3d-orange px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              <span>{isTransformed ? 'Lihat Verb 1 (Present)' : 'Ubah ke Verb 2 (Past)'}</span>
+              <span>{isTransformed ? 'Show Verb 1 (Base)' : 'Transform to Verb 2 (Past)'}</span>
             </button>
           </div>
 
@@ -113,7 +113,7 @@ export const Page05GrammarForm: React.FC<Page05GrammarFormProps> = ({ onNext }) 
           <div className="rounded-2xl bg-sky-50 border-2 border-sky-200 p-5 text-center space-y-4">
             <div className="flex items-center justify-center gap-3 sm:gap-5 flex-wrap">
               <div className="px-4 py-2.5 rounded-2xl bg-white border border-sky-200 shadow-sm">
-                <p className="text-[11px] font-bold text-slate-500">Verb 1 (Dasar)</p>
+                <p className="text-[11px] font-bold text-slate-500">Verb 1 (Base)</p>
                 <p className="text-xl sm:text-2xl font-bold text-slate-700">{activeVerb.v1}</p>
               </div>
 
@@ -127,7 +127,7 @@ export const Page05GrammarForm: React.FC<Page05GrammarFormProps> = ({ onNext }) 
                 }`}
               >
                 <p className="text-[11px] font-bold opacity-90">
-                  {isTransformed ? 'Verb 2 (Lampau)' : 'Belum diubah'}
+                  {isTransformed ? 'Verb 2 (Past)' : 'Base Form'}
                 </p>
                 <p className="text-xl sm:text-2xl font-bold">
                   {isTransformed ? (
@@ -145,7 +145,7 @@ export const Page05GrammarForm: React.FC<Page05GrammarFormProps> = ({ onNext }) 
             {/* Subject Picker for Live Sentence */}
             <div className="pt-2 space-y-2">
               <p className="text-xs font-bold text-slate-600">
-                Uji coba ubah Subject (perhatikan Verb 2 tetap sama!):
+                Try changing the Subject (notice Verb 2 stays the same!):
               </p>
               <div className="flex flex-wrap justify-center gap-1.5">
                 {SUBJECT_OPTIONS.map((subj) => (
@@ -171,7 +171,7 @@ export const Page05GrammarForm: React.FC<Page05GrammarFormProps> = ({ onNext }) 
             <div className="rounded-2xl bg-white border-2 border-sky-300 p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="text-left">
                 <p className="text-xs font-bold text-slate-500">
-                  {isTransformed ? 'Kalimat Simple Past Tense (Benar ✓)' : 'Kalimat Dasar (Verb 1)'}
+                  {isTransformed ? 'Simple Past Sentence (Correct ✓)' : 'Base Form (Verb 1)'}
                 </p>
                 <p className="text-lg sm:text-xl font-bold text-slate-900">{liveSentence}</p>
               </div>
@@ -195,17 +195,17 @@ export const Page05GrammarForm: React.FC<Page05GrammarFormProps> = ({ onNext }) 
           <div className="space-y-3">
             <div className="flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-amber-500" />
-              <h3 className="text-xl font-bold text-slate-900">Contoh Kalimat Inti</h3>
+              <h3 className="text-xl font-bold text-slate-900">Core Sentence Examples</h3>
             </div>
             <p className="text-xs sm:text-sm text-slate-600">
-              Klik setiap contoh kalimat untuk mendengarkan pelafalannya:
+              Click each sentence card to listen to its pronunciation:
             </p>
 
             <div className="space-y-3 pt-1">
               {[
-                { subj: 'I', v2: 'played', obj: 'football.', id: 'Saya bermain sepak bola.' },
-                { subj: 'She', v2: 'watched', obj: 'television.', id: 'Dia menonton televisi.' },
-                { subj: 'They', v2: 'visited', obj: 'the museum.', id: 'Mereka mengunjungi museum.' },
+                { subj: 'I', v2: 'played', obj: 'football.', note: 'Subject + Verb 2 + Object' },
+                { subj: 'She', v2: 'watched', obj: 'television.', note: 'Subject + Verb 2 + Object' },
+                { subj: 'They', v2: 'visited', obj: 'the museum.', note: 'Subject + Verb 2 + Object' },
               ].map((row) => {
                 const full = `${row.subj} ${row.v2} ${row.obj}`;
                 return (
@@ -224,7 +224,7 @@ export const Page05GrammarForm: React.FC<Page05GrammarFormProps> = ({ onNext }) 
                         <span className="text-orange-600">{row.v2}</span>
                         <span> {row.obj}</span>
                       </p>
-                      <p className="text-xs text-slate-600 mt-0.5">{row.id}</p>
+                      <p className="text-xs text-slate-600 mt-0.5">{row.note}</p>
                     </div>
                     <Volume2 className="w-5 h-5 text-sky-600 shrink-0" />
                   </button>
@@ -241,7 +241,7 @@ export const Page05GrammarForm: React.FC<Page05GrammarFormProps> = ({ onNext }) 
             }}
             className="btn-3d btn-3d-orange w-full py-3 rounded-2xl text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>Lanjut ke Verb Adventure</span>
+            <span>Next: Verb Adventure</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

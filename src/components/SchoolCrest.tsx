@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 interface SchoolCrestProps {
   customLogoUrl?: string | null;
@@ -6,6 +6,11 @@ interface SchoolCrestProps {
 }
 
 export const SchoolCrest: React.FC<SchoolCrestProps> = ({ customLogoUrl, size = 'md' }) => {
+  const rawId = useId();
+  const uid = rawId.replace(/:/g, '');
+  const shieldBgId = `shieldBg-${uid}`;
+  const goldTrimId = `goldTrim-${uid}`;
+
   const dims =
     size === 'sm' ? 'w-9 h-9' : size === 'lg' ? 'w-16 h-16' : 'w-11 h-11';
 
@@ -16,7 +21,7 @@ export const SchoolCrest: React.FC<SchoolCrestProps> = ({ customLogoUrl, size = 
       >
         <img
           src={customLogoUrl}
-          alt="Logo SMPN 5 Jember"
+          alt="SMPN 5 Jember Logo"
           className="w-full h-full object-contain p-0.5"
           referrerPolicy="no-referrer"
         />
@@ -31,11 +36,11 @@ export const SchoolCrest: React.FC<SchoolCrestProps> = ({ customLogoUrl, size = 
     >
       <svg viewBox="0 0 80 88" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
         <defs>
-          <linearGradient id="shieldBg" x1="12" y1="6" x2="68" y2="82" gradientUnits="userSpaceOnUse">
+          <linearGradient id={shieldBgId} x1="12" y1="6" x2="68" y2="82" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#1E40AF" />
             <stop offset="100%" stopColor="#0F2544" />
           </linearGradient>
-          <linearGradient id="goldTrim" x1="0" y1="0" x2="80" y2="88" gradientUnits="userSpaceOnUse">
+          <linearGradient id={goldTrimId} x1="0" y1="0" x2="80" y2="88" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#FDE68A" />
             <stop offset="50%" stopColor="#F59E0B" />
             <stop offset="100%" stopColor="#B45309" />
@@ -44,12 +49,14 @@ export const SchoolCrest: React.FC<SchoolCrestProps> = ({ customLogoUrl, size = 
         {/* Outer Gold Shield */}
         <path
           d="M40 4L72 15V43C72 62.5 57.5 76.8 40 84C22.5 76.8 8 62.5 8 43V15L40 4Z"
-          fill="url(#goldTrim)"
+          fill={`url(#${goldTrimId})`}
+          stroke="#B45309"
+          strokeWidth="1"
         />
         {/* Inner Navy Shield */}
         <path
           d="M40 8.5L67.5 18V42.5C67.5 59.5 54.8 72.2 40 78.8C25.2 72.2 12.5 59.5 12.5 42.5V18L40 8.5Z"
-          fill="url(#shieldBg)"
+          fill={`url(#${shieldBgId})`}
         />
         {/* Star at Top */}
         <path
@@ -71,7 +78,7 @@ export const SchoolCrest: React.FC<SchoolCrestProps> = ({ customLogoUrl, size = 
           fill="#0F2544"
           fontSize="6.8"
           fontWeight="800"
-          fontFamily="sans-serif"
+          fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
           letterSpacing="0.3"
         >
           SMPN 5 JEMBER

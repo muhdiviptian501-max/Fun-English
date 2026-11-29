@@ -16,7 +16,7 @@ const CORE_EXAMPLES = [
     verb2: 'played',
     object: 'football',
     time: 'yesterday',
-    translationId: 'Saya bermain sepak bola kemarin.',
+    noteEn: 'Action: playing football (completed yesterday).',
     image: ASSETS.footballScene,
   },
   {
@@ -26,7 +26,7 @@ const CORE_EXAMPLES = [
     verb2: 'ate',
     object: 'ice cream',
     time: 'last week',
-    translationId: 'Dia (perempuan) makan es krim minggu lalu.',
+    noteEn: 'Action: eating ice cream (completed last week).',
     image: ASSETS.iceCreamScene,
   },
   {
@@ -36,7 +36,7 @@ const CORE_EXAMPLES = [
     verb2: 'went',
     object: 'to Bali',
     time: 'last year',
-    translationId: 'Mereka pergi ke Bali tahun lalu.',
+    noteEn: 'Action: traveling to Bali (completed last year).',
     image: ASSETS.baliScene,
   },
 ];
@@ -47,8 +47,8 @@ export const Page04Definition: React.FC<Page04DefinitionProps> = ({ onNext }) =>
   return (
     <div className="space-y-6 animate-pop-in">
       <GuideHelper
-        messageEn="Simple Past Tense tells us about an action that happened in the past. Click each card to hear it!"
-        messageId="Simple Past Tense digunakan untuk menceritakan aktivitas yang sudah terjadi dan selesai di masa lalu. Klik tombol speaker pada setiap kartu contoh!"
+        messageEn="Simple Past Tense tells us about an action that happened in the past. Click each card to listen!"
+        tipEn="Look at the orange Verb 2 and blue time words in every example below."
       />
 
       {/* Definition Hero Panel */}
@@ -63,8 +63,8 @@ export const Page04Definition: React.FC<Page04DefinitionProps> = ({ onNext }) =>
               An action that happened in the past.
             </h2>
             <p className="text-sm sm:text-base text-sky-100 leading-relaxed">
-              Fungsi utama Simple Past Tense adalah menjelaskan kegiatan, kejadian, atau pengalaman yang
-              dimulai dan berakhir di masa lampau (misalnya kemarin, minggu lalu, atau tahun lalu).
+              We use Simple Past Tense to talk about activities, events, or experiences that
+              started and finished in the past (for example: yesterday, last week, or last year).
             </p>
             <button
               type="button"
@@ -75,7 +75,7 @@ export const Page04Definition: React.FC<Page04DefinitionProps> = ({ onNext }) =>
               className="btn-3d btn-3d-gold px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
             >
               <Volume2 className="w-4 h-4" />
-              <span>Dengarkan Definisi</span>
+              <span>Listen to Definition</span>
             </button>
           </div>
 
@@ -83,7 +83,7 @@ export const Page04Definition: React.FC<Page04DefinitionProps> = ({ onNext }) =>
           <div className="lg:col-span-5 rounded-2xl bg-slate-950/45 border border-sky-400/30 p-4 space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold text-amber-300">
               <Clock className="w-4 h-4" />
-              <span>Interactive Time Line (Klik untuk cek)</span>
+              <span>Interactive Time Line (Click to check)</span>
             </div>
             <div className="grid grid-cols-3 gap-2">
               {(['past', 'now', 'future'] as const).map((slot) => (
@@ -102,17 +102,17 @@ export const Page04Definition: React.FC<Page04DefinitionProps> = ({ onNext }) =>
                       : 'bg-slate-800/70 text-sky-200 hover:bg-slate-800'
                   }`}
                 >
-                  {slot === 'past' ? 'PAST (Lampau)' : slot === 'now' ? 'NOW (Kini)' : 'FUTURE'}
+                  {slot === 'past' ? 'PAST' : slot === 'now' ? 'NOW' : 'FUTURE'}
                 </button>
               ))}
             </div>
             <p className="text-xs sm:text-sm text-sky-100 min-h-[42px]">
               {timelineFocus === 'past' &&
-                '✓ TEPAT! Simple Past Tense berada di zona PAST — kejadiannya sudah selesai sebelum sekarang.'}
+                '✓ CORRECT! Simple Past Tense belongs in the PAST zone — the action already finished before now.'}
               {timelineFocus === 'now' &&
-                'Zona NOW (Present) digunakan untuk kegiatan yang sedang atau rutin terjadi sekarang, bukan Simple Past.'}
+                'The NOW (Present) zone is for actions happening right now or daily habits, not Simple Past.'}
               {timelineFocus === 'future' &&
-                'Zona FUTURE digunakan untuk rencana masa depan (besok/minggu depan), bukan Simple Past.'}
+                'The FUTURE zone is for upcoming plans (tomorrow or next week), not Simple Past.'}
             </p>
           </div>
         </div>
@@ -121,7 +121,7 @@ export const Page04Definition: React.FC<Page04DefinitionProps> = ({ onNext }) =>
       {/* 3 Core Illustrated Examples */}
       <div className="space-y-3">
         <h3 className="text-xl font-bold text-slate-900">
-          Examples — Contoh Kalimat Utama
+          Examples — Core Past Sentences
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {CORE_EXAMPLES.map((item) => (
@@ -147,7 +147,7 @@ export const Page04Definition: React.FC<Page04DefinitionProps> = ({ onNext }) =>
                     <span> {item.object} </span>
                     <span className="text-sky-700 font-semibold">{item.time}.</span>
                   </p>
-                  <p className="text-xs sm:text-sm text-slate-600">{item.translationId}</p>
+                  <p className="text-xs sm:text-sm text-slate-600">{item.noteEn}</p>
                   <div className="text-xs text-slate-500 pt-1">
                     <span>Verb 2: </span>
                     <strong className="text-orange-600">{item.verb2}</strong>
@@ -185,7 +185,7 @@ export const Page04Definition: React.FC<Page04DefinitionProps> = ({ onNext }) =>
           }}
           className="btn-3d btn-3d-orange px-6 py-3 rounded-2xl text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
         >
-          <span>Lanjut ke Grammar Zone (The Form)</span>
+          <span>Next: Grammar Zone (The Form)</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

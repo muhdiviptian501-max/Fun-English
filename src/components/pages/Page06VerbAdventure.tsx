@@ -54,7 +54,7 @@ export const Page06VerbAdventure: React.FC<Page06VerbAdventureProps> = ({ onNext
     <div className="space-y-6 animate-pop-in">
       <GuideHelper
         messageEn="There are two types of past verbs: Regular Verbs (+ed) and Irregular Verbs (special change). Click each card to hear & flip!"
-        messageId="Kata kerja lampau dibagi menjadi dua: Regular Verbs (ditambah -ed) dan Irregular Verbs (berubah bentuk khusus). Klik kartu untuk mendengar pengucapannya!"
+        tipEn="Practice saying both Verb 1 and Verb 2 aloud to remember them easily."
       />
 
       <div className="flex items-center justify-between flex-wrap gap-3">
@@ -69,7 +69,7 @@ export const Page06VerbAdventure: React.FC<Page06VerbAdventureProps> = ({ onNext
           }}
           className="btn-3d btn-3d-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
         >
-          {showEnrichment ? 'Tampilkan Kata Kerja Inti (6)' : 'Tampilkan Kosakata Pengayaan (12)'}
+          {showEnrichment ? 'Show Core Verbs (6)' : 'Show Extra Vocabulary (12)'}
         </button>
       </div>
 
@@ -78,9 +78,9 @@ export const Page06VerbAdventure: React.FC<Page06VerbAdventureProps> = ({ onNext
         {/* Regular Verbs Column */}
         <div className="card-3d rounded-3xl p-5 sm:p-6 space-y-4">
           <div className="panel-navy-3d rounded-2xl p-4 text-white">
-            <h3 className="text-xl font-bold text-amber-300">Regular Verbs (Beraturan)</h3>
+            <h3 className="text-xl font-bold text-amber-300">Regular Verbs</h3>
             <p className="text-xs sm:text-sm text-sky-100 mt-0.5">
-              Pola mudah: cukup tambahkan akhiran <strong>-ed / -d</strong> pada Verb 1.
+              Easy pattern: simply add <strong>-ed / -d</strong> to the end of Verb 1.
             </p>
           </div>
 
@@ -104,7 +104,7 @@ export const Page06VerbAdventure: React.FC<Page06VerbAdventureProps> = ({ onNext
                         <span className="capitalize underline decoration-2">{verb.v2}</span>
                       </div>
                       <p className={`text-xs mt-1 ${isFlipped ? 'text-emerald-50' : 'text-slate-600'}`}>
-                        {isFlipped ? verb.example : `Arti: ${verb.meaningId} · Klik untuk contoh & suara`}
+                        {isFlipped ? verb.example : `Rule: ${verb.categoryNote} · Click for example & voice`}
                       </p>
                     </div>
                     <div className="p-2 rounded-xl bg-black/10 shrink-0">
@@ -120,9 +120,9 @@ export const Page06VerbAdventure: React.FC<Page06VerbAdventureProps> = ({ onNext
         {/* Irregular Verbs Column */}
         <div className="card-3d rounded-3xl p-5 sm:p-6 space-y-4">
           <div className="panel-gold-3d rounded-2xl p-4 text-slate-900">
-            <h3 className="text-xl font-bold text-slate-950">Irregular Verbs (Tidak Beraturan)</h3>
+            <h3 className="text-xl font-bold text-slate-950">Irregular Verbs</h3>
             <p className="text-xs sm:text-sm text-slate-800 mt-0.5">
-              Bentuk Verb 2 berubah secara khusus (tidak memakai akhiran -ed).
+              Special pattern: Verb 2 changes uniquely (do NOT add -ed).
             </p>
           </div>
 
@@ -146,7 +146,7 @@ export const Page06VerbAdventure: React.FC<Page06VerbAdventureProps> = ({ onNext
                         <span className="capitalize underline decoration-2">{verb.v2}</span>
                       </div>
                       <p className={`text-xs mt-1 ${isFlipped ? 'text-orange-50' : 'text-slate-600'}`}>
-                        {isFlipped ? verb.example : `Arti: ${verb.meaningId} · Klik untuk contoh & suara`}
+                        {isFlipped ? verb.example : `Rule: ${verb.categoryNote} · Click for example & voice`}
                       </p>
                     </div>
                     <div className="p-2 rounded-xl bg-black/10 shrink-0">
@@ -166,12 +166,12 @@ export const Page06VerbAdventure: React.FC<Page06VerbAdventureProps> = ({ onNext
           <div className="flex items-center gap-2.5">
             <HelpCircle className="w-5 h-5 text-orange-600" />
             <h3 className="text-lg font-bold text-slate-900">
-              Latihan Cepat: Pilih Pasangan Verb 2 yang Tepat!
+              Quick Check: Choose the Correct Verb 2!
             </h3>
           </div>
           <div className="flex items-center gap-3">
             <span className="font-mono-num text-sm font-bold text-emerald-700">
-              Benar: {correctMiniCount}/{MINI_MATCH_QUIZ.length}
+              Correct: {correctMiniCount}/{MINI_MATCH_QUIZ.length}
             </span>
             <button
               type="button"
@@ -207,7 +207,7 @@ export const Page06VerbAdventure: React.FC<Page06VerbAdventureProps> = ({ onNext
                       }`}
                     >
                       {isCorrect && <CheckCircle2 className="w-3.5 h-3.5" />}
-                      {isCorrect ? 'Tepat!' : 'Coba lagi'}
+                      {isCorrect ? 'Great!' : 'Try again'}
                     </span>
                   )}
                 </div>
@@ -246,7 +246,7 @@ export const Page06VerbAdventure: React.FC<Page06VerbAdventureProps> = ({ onNext
           }}
           className="btn-3d btn-3d-orange px-6 py-3 rounded-2xl text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
         >
-          <span>Lanjut ke Time Expressions</span>
+          <span>Next: Time Expressions</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

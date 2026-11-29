@@ -20,40 +20,40 @@ export interface JourneyStop {
   code: string;
   title: string;
   subtitle: string;
-  indonesianHint: string;
+  description: string;
 }
 
 export const JOURNEY_STOPS: JourneyStop[] = [
-  { id: 1, code: '01', title: 'Welcome', subtitle: 'Opening Screen', indonesianHint: 'Gerbang Utama Mesin Waktu' },
-  { id: 2, code: '02', title: 'Objectives', subtitle: 'Get Ready to Explore', indonesianHint: 'Tujuan & Peta Belajar' },
-  { id: 3, code: '03', title: "Let's Explore", subtitle: 'Discover the Past', indonesianHint: 'Apersepsi & Video Cerita' },
-  { id: 4, code: '04', title: "Let's Learn", subtitle: 'What Is Simple Past?', indonesianHint: 'Pengertian & Contoh Utama' },
-  { id: 5, code: '05', title: 'Grammar Zone', subtitle: 'The Form (S + V2)', indonesianHint: 'Pola Kalimat Positif' },
-  { id: 6, code: '06', title: 'Verb Adventure', subtitle: 'Regular & Irregular', indonesianHint: 'Kata Kerja Beraturan & Tidak Beraturan' },
-  { id: 7, code: '07', title: 'Time Expressions', subtitle: 'Time Detective Lab', indonesianHint: 'Keterangan Waktu Lampau' },
-  { id: 8, code: '08', title: 'Negative & Question', subtitle: 'Did / Didn’t + V1', indonesianHint: 'Kalimat Negatif & Tanya' },
-  { id: 9, code: '09', title: 'Game Zone', subtitle: '5 Interactive Games', indonesianHint: '5 Misi Permainan Seru' },
-  { id: 10, code: '10', title: 'Final Challenge', subtitle: 'Evaluation & Award', indonesianHint: 'Evaluasi 20 Soal & Sertifikat' },
+  { id: 1, code: '01', title: 'Welcome', subtitle: 'Opening Screen', description: 'Time Machine Main Gate' },
+  { id: 2, code: '02', title: 'Objectives', subtitle: 'Get Ready to Explore', description: 'Learning Goals & Adventure Map' },
+  { id: 3, code: '03', title: "Let's Explore", subtitle: 'Discover the Past', description: 'Warm-Up Story & Reflection' },
+  { id: 4, code: '04', title: "Let's Learn", subtitle: 'What Is Simple Past?', description: 'Definition & Core Examples' },
+  { id: 5, code: '05', title: 'Grammar Zone', subtitle: 'The Form (S + V2)', description: 'Positive Sentence Formula' },
+  { id: 6, code: '06', title: 'Verb Adventure', subtitle: 'Regular & Irregular', description: 'Verb 1 to Verb 2 Mastery' },
+  { id: 7, code: '07', title: 'Time Expressions', subtitle: 'Time Detective Lab', description: 'Past Time Markers' },
+  { id: 8, code: '08', title: 'Negative & Question', subtitle: 'Did / Didn’t + V1', description: 'Negative & Interrogative Forms' },
+  { id: 9, code: '09', title: 'Game Zone', subtitle: '5 Interactive Games', description: '5 Fun Learning Missions' },
+  { id: 10, code: '10', title: 'Final Challenge', subtitle: 'Evaluation & Award', description: '20-Question Quiz & Certificate' },
 ];
 
 export const LEARNING_OBJECTIVES = [
-  'Menjelaskan pengertian Simple Past Tense (An action that happened in the past).',
-  'Mengidentifikasi fungsi Simple Past Tense untuk kejadian yang telah selesai di masa lampau.',
-  'Memahami pola kalimat positif: Subject + Verb 2 (+ Object).',
-  'Membedakan Regular Verbs dan Irregular Verbs dengan tepat.',
-  'Mengidentifikasi perubahan bentuk Verb 1 menjadi Verb 2.',
-  'Menggunakan Time Expressions lampau (yesterday, last week, last month, last year, in the past).',
-  'Membuat kalimat positif menggunakan Simple Past Tense.',
-  "Membuat kalimat negatif menggunakan did not (didn't) + Verb 1.",
-  'Membuat kalimat tanya menggunakan Did + Subject + Verb 1 serta short answers.',
-  'Menyusun kalimat sederhana tentang pengalaman pribadi di masa lalu.',
+  'Explain the meaning of Simple Past Tense (an action that happened in the past).',
+  'Identify the main function of Simple Past Tense for completed past events.',
+  'Understand the positive sentence pattern: Subject + Verb 2 (+ Object).',
+  'Distinguish clearly between Regular Verbs and Irregular Verbs.',
+  'Identify how Verb 1 changes into Verb 2.',
+  'Use past time expressions (yesterday, last week, last month, last year, in the past).',
+  'Create positive sentences using Simple Past Tense.',
+  "Create negative sentences using did not (didn't) + Verb 1.",
+  'Create interrogative sentences using Did + Subject + Verb 1 and give short answers.',
+  'Write simple sentences about real personal experiences in the past.',
 ];
 
 export interface VerbItem {
   id: string;
   v1: string;
   v2: string;
-  meaningId: string;
+  categoryNote: string;
   type: 'regular' | 'irregular';
   isCore: boolean;
   example: string;
@@ -61,28 +61,28 @@ export interface VerbItem {
 
 export const VERB_ITEMS: VerbItem[] = [
   // Core Regular Verbs from source
-  { id: 'play', v1: 'play', v2: 'played', meaningId: 'bermain', type: 'regular', isCore: true, example: 'I played football yesterday.' },
-  { id: 'watch', v1: 'watch', v2: 'watched', meaningId: 'menonton', type: 'regular', isCore: true, example: 'She watched television last night.' },
-  { id: 'visit', v1: 'visit', v2: 'visited', meaningId: 'mengunjungi', type: 'regular', isCore: true, example: 'They visited the museum last week.' },
+  { id: 'play', v1: 'play', v2: 'played', categoryNote: 'add -ed', type: 'regular', isCore: true, example: 'I played football yesterday.' },
+  { id: 'watch', v1: 'watch', v2: 'watched', categoryNote: 'add -ed', type: 'regular', isCore: true, example: 'She watched television last night.' },
+  { id: 'visit', v1: 'visit', v2: 'visited', categoryNote: 'add -ed', type: 'regular', isCore: true, example: 'They visited the museum last week.' },
   // Enrichment Regular Verbs
-  { id: 'clean', v1: 'clean', v2: 'cleaned', meaningId: 'membersihkan', type: 'regular', isCore: false, example: 'We cleaned the classroom yesterday.' },
-  { id: 'study', v1: 'study', v2: 'studied', meaningId: 'belajar', type: 'regular', isCore: false, example: 'Raka studied English last night.' },
-  { id: 'cook', v1: 'cook', v2: 'cooked', meaningId: 'memasak', type: 'regular', isCore: false, example: 'Mom cooked fried rice yesterday.' },
+  { id: 'clean', v1: 'clean', v2: 'cleaned', categoryNote: 'add -ed', type: 'regular', isCore: false, example: 'We cleaned the classroom yesterday.' },
+  { id: 'study', v1: 'study', v2: 'studied', categoryNote: 'y → -ied', type: 'regular', isCore: false, example: 'Raka studied English last night.' },
+  { id: 'cook', v1: 'cook', v2: 'cooked', categoryNote: 'add -ed', type: 'regular', isCore: false, example: 'Mom cooked fried rice yesterday.' },
 
   // Core Irregular Verbs from source
-  { id: 'go', v1: 'go', v2: 'went', meaningId: 'pergi', type: 'irregular', isCore: true, example: 'They went to Bali last year.' },
-  { id: 'see', v1: 'see', v2: 'saw', meaningId: 'melihat', type: 'irregular', isCore: true, example: 'I saw a rainbow yesterday.' },
-  { id: 'take', v1: 'take', v2: 'took', meaningId: 'mengambil', type: 'irregular', isCore: true, example: 'He took many photos in Bali.' },
+  { id: 'go', v1: 'go', v2: 'went', categoryNote: 'special change', type: 'irregular', isCore: true, example: 'They went to Bali last year.' },
+  { id: 'see', v1: 'see', v2: 'saw', categoryNote: 'special change', type: 'irregular', isCore: true, example: 'I saw a rainbow yesterday.' },
+  { id: 'take', v1: 'take', v2: 'took', categoryNote: 'special change', type: 'irregular', isCore: true, example: 'He took many photos in Bali.' },
   // Enrichment Irregular Verbs
-  { id: 'eat', v1: 'eat', v2: 'ate', meaningId: 'makan', type: 'irregular', isCore: false, example: 'She ate ice cream last week.' },
-  { id: 'write', v1: 'write', v2: 'wrote', meaningId: 'menulis', type: 'irregular', isCore: false, example: 'Dina wrote a diary yesterday.' },
-  { id: 'buy', v1: 'buy', v2: 'bought', meaningId: 'membeli', type: 'irregular', isCore: false, example: 'We bought souvenirs last month.' },
+  { id: 'eat', v1: 'eat', v2: 'ate', categoryNote: 'special change', type: 'irregular', isCore: false, example: 'She ate ice cream last week.' },
+  { id: 'write', v1: 'write', v2: 'wrote', categoryNote: 'special change', type: 'irregular', isCore: false, example: 'Dina wrote a diary yesterday.' },
+  { id: 'buy', v1: 'buy', v2: 'bought', categoryNote: 'special change', type: 'irregular', isCore: false, example: 'We bought souvenirs last month.' },
 ];
 
 export interface TimeExpressionItem {
   id: string;
   phrase: string;
-  meaningId: string;
+  meaningEn: string;
   timelineLabel: string;
   example: string;
   clue: string;
@@ -92,42 +92,42 @@ export const TIME_EXPRESSIONS: TimeExpressionItem[] = [
   {
     id: 'yesterday',
     phrase: 'Yesterday',
-    meaningId: 'Kemarin',
-    timelineLabel: '1 hari yang lalu',
+    meaningEn: 'The day before today',
+    timelineLabel: '1 day ago',
     example: 'I played football yesterday.',
-    clue: 'Menunjukkan hari tepat sebelum hari ini.',
+    clue: 'Refers to the single day right before today.',
   },
   {
     id: 'last-week',
     phrase: 'Last week',
-    meaningId: 'Minggu lalu',
-    timelineLabel: '7 hari yang lalu',
+    meaningEn: 'The previous week',
+    timelineLabel: '7 days ago',
     example: 'She ate ice cream last week.',
-    clue: 'Menunjukkan pekan sebelumnya yang sudah lewat.',
+    clue: 'Refers to the week before this current week.',
   },
   {
     id: 'last-month',
     phrase: 'Last month',
-    meaningId: 'Bulan lalu',
-    timelineLabel: 'Bulan sebelumnya',
+    meaningEn: 'The previous month',
+    timelineLabel: 'Previous month',
     example: 'We visited our grandparents last month.',
-    clue: 'Menunjukkan bulan kalender sebelumnya.',
+    clue: 'Refers to the calendar month before this month.',
   },
   {
     id: 'last-year',
     phrase: 'Last year',
-    meaningId: 'Tahun lalu',
-    timelineLabel: 'Tahun sebelumnya',
+    meaningEn: 'The previous year',
+    timelineLabel: 'Previous year',
     example: 'They went to Bali last year.',
-    clue: 'Menunjukkan tahun kalender yang telah berlalu.',
+    clue: 'Refers to the calendar year that already passed.',
   },
   {
     id: 'in-the-past',
     phrase: 'In the past',
-    meaningId: 'Di masa lalu / dahulu',
-    timelineLabel: 'Masa lampau',
+    meaningEn: 'Long ago / earlier times',
+    timelineLabel: 'Earlier times',
     example: 'People wrote letters in the past.',
-    clue: 'Menunjukkan periode waktu lampau secara umum.',
+    clue: 'Refers to an earlier time period in history or memory.',
   },
 ];
 
@@ -150,7 +150,7 @@ export const GAME3_QUESTIONS: FillBlankQuestion[] = [
     hintV1: 'play',
     options: ['play', 'played', 'playing', 'plays'],
     answer: 'played',
-    explanation: '"Play" adalah Regular Verb, sehingga bentuk Verb 2-nya menjadi "played".',
+    explanation: '"Play" is a Regular Verb, so its Verb 2 form is "played".',
   },
   {
     id: 'g3-2',
@@ -159,7 +159,7 @@ export const GAME3_QUESTIONS: FillBlankQuestion[] = [
     hintV1: 'eat',
     options: ['eat', 'eats', 'ate', 'eated'],
     answer: 'ate',
-    explanation: '"Eat" adalah Irregular Verb. Bentuk Verb 2 dari "eat" adalah "ate".',
+    explanation: '"Eat" is an Irregular Verb. The Verb 2 form of "eat" is "ate".',
   },
   {
     id: 'g3-3',
@@ -168,7 +168,7 @@ export const GAME3_QUESTIONS: FillBlankQuestion[] = [
     hintV1: 'go',
     options: ['go', 'goed', 'went', 'going'],
     answer: 'went',
-    explanation: '"Go" adalah Irregular Verb. Bentuk Verb 2 dari "go" adalah "went".',
+    explanation: '"Go" is an Irregular Verb. The Verb 2 form of "go" is "went".',
   },
   {
     id: 'g3-4',
@@ -177,7 +177,7 @@ export const GAME3_QUESTIONS: FillBlankQuestion[] = [
     hintV1: 'visit',
     options: ['visited', 'visit', 'visiting', 'visits'],
     answer: 'visited',
-    explanation: '"Visit" adalah Regular Verb, cukup tambahkan -ed menjadi "visited".',
+    explanation: '"Visit" is a Regular Verb, so just add -ed to make "visited".',
   },
   {
     id: 'g3-5',
@@ -186,7 +186,7 @@ export const GAME3_QUESTIONS: FillBlankQuestion[] = [
     hintV1: 'see',
     options: ['see', 'seed', 'saw', 'sees'],
     answer: 'saw',
-    explanation: '"See" adalah Irregular Verb. Bentuk Verb 2-nya adalah "saw".',
+    explanation: '"See" is an Irregular Verb. Its Verb 2 form is "saw".',
   },
   {
     id: 'g3-6',
@@ -195,7 +195,7 @@ export const GAME3_QUESTIONS: FillBlankQuestion[] = [
     hintV1: 'watch',
     options: ['watched', 'watch', 'watching', 'watches'],
     answer: 'watch',
-    explanation: 'Ingat! Setelah kata "Did", kata kerja HARUS kembali ke Verb 1 ("watch").',
+    explanation: 'Remember! After "Did", the verb MUST return to Verb 1 ("watch").',
   },
 ];
 
@@ -203,7 +203,7 @@ export const GAME3_QUESTIONS: FillBlankQuestion[] = [
 export interface TimeDetectiveQuestion {
   id: string;
   promptEn: string;
-  contextId: string;
+  contextEn: string;
   options: string[];
   answer: string;
   explanation: string;
@@ -213,42 +213,42 @@ export const GAME4_QUESTIONS: TimeDetectiveQuestion[] = [
   {
     id: 'g4-1',
     promptEn: 'I played football ___ after school.',
-    contextId: 'Kejadian terjadi tepat 1 hari sebelum hari ini.',
+    contextEn: 'The match happened exactly 1 day before today.',
     options: ['yesterday', 'tomorrow', 'next week', 'now'],
     answer: 'yesterday',
-    explanation: '"Yesterday" (kemarin) dipakai untuk kejadian 1 hari sebelum hari ini.',
+    explanation: '"Yesterday" is used for actions that happened one day before today.',
   },
   {
     id: 'g4-2',
     promptEn: 'She ate strawberry ice cream ___.',
-    contextId: 'Kejadian terjadi pada hari Minggu pekan lalu.',
+    contextEn: 'She visited the cafe on Sunday of the previous week.',
     options: ['last week', 'next month', 'every day', 'in the future'],
     answer: 'last week',
-    explanation: '"Last week" berarti minggu lalu.',
+    explanation: '"Last week" refers to the week before this week.',
   },
   {
     id: 'g4-3',
     promptEn: 'They went to Bali for a holiday ___.',
-    contextId: 'Liburan itu terjadi pada tahun kalender sebelumnya.',
+    contextEn: 'Their school trip happened in the previous calendar year.',
     options: ['last year', 'today', 'tomorrow', 'next year'],
     answer: 'last year',
-    explanation: '"Last year" berarti tahun lalu.',
+    explanation: '"Last year" refers to the year before the current year.',
   },
   {
     id: 'g4-4',
     promptEn: 'My family visited Grandma in Surabaya ___.',
-    contextId: 'Kunjungan terjadi pada bulan sebelumnya.',
+    contextEn: 'The visit took place during the previous calendar month.',
     options: ['last month', 'right now', 'next week', 'tonight'],
     answer: 'last month',
-    explanation: '"Last month" berarti bulan lalu.',
+    explanation: '"Last month" refers to the month before this month.',
   },
   {
     id: 'g4-5',
     promptEn: 'People sent paper letters ___.',
-    contextId: 'Menjelaskan kebiasaan zaman dahulu sebelum era ponsel.',
+    contextEn: 'Describes an earlier era before mobile phones existed.',
     options: ['in the past', 'next year', 'tomorrow', 'at the moment'],
     answer: 'in the past',
-    explanation: '"In the past" digunakan untuk masa lalu atau zaman dahulu.',
+    explanation: '"In the past" is used for earlier times or history.',
   },
 ];
 
@@ -256,7 +256,7 @@ export const GAME4_QUESTIONS: TimeDetectiveQuestion[] = [
 export interface SentenceBuilderItem {
   id: string;
   mode: 'Positive' | 'Negative' | 'Question';
-  hintId: string;
+  hintEn: string;
   words: string[];
   correctSentence: string;
 }
@@ -265,35 +265,35 @@ export const GAME5_CHALLENGES: SentenceBuilderItem[] = [
   {
     id: 'g5-1',
     mode: 'Positive',
-    hintId: 'Susun kalimat positif: Saya bermain sepak bola kemarin.',
+    hintEn: 'Build a positive sentence about playing football yesterday.',
     words: ['I', 'played', 'football', 'yesterday.'],
     correctSentence: 'I played football yesterday.',
   },
   {
     id: 'g5-2',
     mode: 'Negative',
-    hintId: 'Susun kalimat negatif: Dia (pr) tidak menonton TV tadi malam.',
+    hintEn: 'Build a negative sentence: She did not watch TV last night.',
     words: ['She', 'did not', 'watch', 'TV', 'last night.'],
     correctSentence: 'She did not watch TV last night.',
   },
   {
     id: 'g5-3',
     mode: 'Question',
-    hintId: 'Susun kalimat tanya: Apakah kamu pergi ke Bali tahun lalu?',
+    hintEn: 'Build a question asking about a trip to Bali last year.',
     words: ['Did', 'you', 'go', 'to Bali', 'last year?'],
     correctSentence: 'Did you go to Bali last year?',
   },
   {
     id: 'g5-4',
     mode: 'Positive',
-    hintId: 'Susun kalimat positif: Mereka mengunjungi museum minggu lalu.',
+    hintEn: 'Build a positive sentence about visiting the museum last week.',
     words: ['They', 'visited', 'the museum', 'last week.'],
     correctSentence: 'They visited the museum last week.',
   },
   {
     id: 'g5-5',
     mode: 'Negative',
-    hintId: 'Susun kalimat negatif: Saya tidak makan es krim kemarin.',
+    hintEn: "Build a negative sentence using didn't + Verb 1 (eat).",
     words: ['I', "didn't", 'eat', 'ice cream', 'yesterday.'],
     correctSentence: "I didn't eat ice cream yesterday.",
   },
@@ -338,7 +338,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
       'A plan for next year.',
     ],
     correctAnswer: 'An action that happened in the past.',
-    explanation: 'Simple Past Tense digunakan untuk menyatakan aksi atau kejadian yang terjadi dan selesai di masa lampau.',
+    explanation: 'Simple Past Tense is used to describe actions or events that happened and finished in the past.',
   },
   {
     id: 'ev-2',
@@ -351,7 +351,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
       'I will play football next week.',
     ],
     correctAnswer: 'I played football yesterday.',
-    explanation: '"I played football yesterday." menggunakan Verb 2 (played) dan keterangan waktu lampau (yesterday).',
+    explanation: '"I played football yesterday." uses Verb 2 (played) and a past time expression (yesterday).',
   },
   {
     id: 'ev-3',
@@ -364,7 +364,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
       'They are going to Bali now.',
     ],
     correctAnswer: 'They went to Bali last year.',
-    explanation: '"Went" adalah bentuk lampau (Verb 2) dari "go", dan "last year" adalah keterangan waktu lampau.',
+    explanation: '"Went" is the past form (Verb 2) of "go", and "last year" shows past time.',
   },
 
   // 4-6: The Form (3)
@@ -379,7 +379,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
       'Did + Subject + Verb 2',
     ],
     correctAnswer: 'Subject + Verb 2 + Object',
-    explanation: 'Pola kalimat positif Simple Past Tense adalah Subject + Verb 2 (+ Object).',
+    explanation: 'Positive Simple Past Tense sentences follow the pattern: Subject + Verb 2 (+ Object).',
   },
   {
     id: 'ev-5',
@@ -387,7 +387,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
     question: 'Complete the sentence with the right form: "She ___ television last night."',
     options: ['watched', 'watch', 'watches', 'watching'],
     correctAnswer: 'watched',
-    explanation: 'Kalimat positif membutuhkan Verb 2 setelah subjek "She", yaitu "watched".',
+    explanation: 'A positive past sentence requires Verb 2 after the subject "She", which is "watched".',
   },
   {
     id: 'ev-6',
@@ -395,7 +395,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
     question: 'Complete the sentence: "They ___ the museum last week."',
     options: ['visited', 'visit', 'visits', 'will visit'],
     correctAnswer: 'visited',
-    explanation: 'Subjek "They" diikuti oleh Verb 2 "visited" untuk menceritakan kejadian minggu lalu.',
+    explanation: 'The subject "They" is followed by Verb 2 "visited" for an action last week.',
   },
 
   // 7-9: Regular Verbs (3)
@@ -405,7 +405,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
     question: 'What is the Verb 2 of the regular verb "play"?',
     options: ['played', 'plaied', 'plays', 'playing'],
     correctAnswer: 'played',
-    explanation: '"Play" termasuk Regular Verb; cukup tambahkan -ed menjadi "played".',
+    explanation: '"Play" is a Regular Verb; add -ed to form "played".',
   },
   {
     id: 'ev-8',
@@ -418,7 +418,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
       'take → took',
     ],
     correctAnswer: 'visit → visited',
-    explanation: '"Visit → visited" berakhiran -ed sehingga merupakan Regular Verb, sedangkan go/see/take adalah Irregular Verbs.',
+    explanation: '"Visit → visited" ends in -ed, so it is a Regular Verb, while go/see/take are Irregular Verbs.',
   },
   {
     id: 'ev-9',
@@ -426,7 +426,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
     question: 'Look at the sentence: "We ___ our classroom yesterday." (clean)',
     options: ['cleaned', 'clean', 'cleans', 'cleaning'],
     correctAnswer: 'cleaned',
-    explanation: '"Clean" adalah Regular Verb, bentuk Verb 2-nya adalah "cleaned".',
+    explanation: '"Clean" is a Regular Verb, so its Verb 2 form is "cleaned".',
   },
 
   // 10-12: Irregular Verbs (3)
@@ -436,7 +436,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
     question: 'What is the Verb 2 of the irregular verb "go"?',
     options: ['went', 'goed', 'goes', 'gone'],
     correctAnswer: 'went',
-    explanation: '"Go" adalah Irregular Verb; bentuk Verb 2-nya berubah menjadi "went".',
+    explanation: '"Go" is an Irregular Verb; its Verb 2 form changes to "went".',
   },
   {
     id: 'ev-11',
@@ -444,7 +444,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
     question: 'Complete the sentence: "I ___ a big rainbow yesterday." (see)',
     options: ['saw', 'seed', 'see', 'sees'],
     correctAnswer: 'saw',
-    explanation: 'Verb 2 dari irregular verb "see" adalah "saw".',
+    explanation: 'The Verb 2 form of the irregular verb "see" is "saw".',
   },
   {
     id: 'ev-12',
@@ -457,7 +457,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
       'taken and eaten',
     ],
     correctAnswer: 'took and ate',
-    explanation: 'Keduanya adalah Irregular Verbs: "take → took" dan "eat → ate".',
+    explanation: 'Both are Irregular Verbs: "take → took" and "eat → ate".',
   },
 
   // 13-15: Time Expressions (3)
@@ -467,7 +467,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
     question: 'Which word is a Simple Past Tense time expression?',
     options: ['Yesterday', 'Tomorrow', 'Next week', 'Right now'],
     correctAnswer: 'Yesterday',
-    explanation: '"Yesterday" (kemarin) menunjukkan waktu di masa lampau.',
+    explanation: '"Yesterday" indicates an action that took place in the past.',
   },
   {
     id: 'ev-14',
@@ -475,15 +475,15 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
     question: '"She ate ice cream ___." Choose the suitable past time expression!',
     options: ['last week', 'next month', 'tomorrow', 'later'],
     correctAnswer: 'last week',
-    explanation: 'Kata kerja "ate" adalah bentuk lampau, sehingga cocok dengan keterangan waktu "last week" (minggu lalu).',
+    explanation: 'The verb "ate" is in the past tense, so it matches "last week".',
   },
   {
     id: 'ev-15',
     category: 'Time Expressions',
-    question: 'What does "in the past" mean in Indonesian?',
-    options: ['Di masa lalu', 'Minggu depan', 'Hari ini', 'Besok pagi'],
-    correctAnswer: 'Di masa lalu',
-    explanation: '"In the past" berarti di masa lalu atau dahulu.',
+    question: 'Which time expression means "earlier times / long ago"?',
+    options: ['In the past', 'Next week', 'Today', 'Tomorrow morning'],
+    correctAnswer: 'In the past',
+    explanation: '"In the past" refers to earlier times or history.',
   },
 
   // 16-20: Negative & Question (5)
@@ -498,7 +498,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
       'I do not played football yesterday.',
     ],
     correctAnswer: 'I did not play football yesterday.',
-    explanation: 'Pola negatif adalah Subject + did not + Verb 1. Setelah "did not", gunakan Verb 1 ("play"), bukan "played".',
+    explanation: 'The negative pattern is Subject + did not + Verb 1. After "did not", use Verb 1 ("play"), not "played".',
   },
   {
     id: 'ev-17',
@@ -506,7 +506,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
     question: 'Complete the negative sentence: "She didn\'t ___ ice cream last week."',
     options: ['eat', 'ate', 'eats', 'eating'],
     correctAnswer: 'eat',
-    explanation: 'Setelah "didn\'t" (did not), kata kerja harus kembali ke bentuk dasar Verb 1 ("eat").',
+    explanation: 'After "didn\'t" (did not), the verb must return to its base form Verb 1 ("eat").',
   },
   {
     id: 'ev-18',
@@ -519,7 +519,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
       'They did go to Bali last year?',
     ],
     correctAnswer: 'Did they go to Bali last year?',
-    explanation: 'Pola kalimat tanya adalah Did + Subject + Verb 1 + Object? Jadi "went" kembali menjadi "go".',
+    explanation: 'The question pattern is Did + Subject + Verb 1 + Object? So "went" returns to "go".',
   },
   {
     id: 'ev-19',
@@ -532,7 +532,7 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
       'No, I did.',
     ],
     correctAnswer: 'Yes, I did.',
-    explanation: 'Jawaban singkat positif untuk pertanyaan "Did you...?" adalah "Yes, I did.".',
+    explanation: 'The positive short answer to a "Did you...?" question is "Yes, I did.".',
   },
   {
     id: 'ev-20',
@@ -540,6 +540,6 @@ export const EVALUATION_QUESTIONS: EvalQuestion[] = [
     question: 'A: "Did Raka watch TV last night?" — B: "No, he ___."',
     options: ["didn't", "doesn't", "wasn't", 'did'],
     correctAnswer: "didn't",
-    explanation: 'Jawaban singkat negatif untuk pertanyaan dengan "Did" adalah "No, he didn\'t.".',
+    explanation: 'The negative short answer for a past question with "Did" is "No, he didn\'t.".',
   },
 ];

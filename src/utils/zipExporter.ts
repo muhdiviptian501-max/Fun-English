@@ -37,15 +37,14 @@ export function createZipBlob(entries: ZipEntryInput[]): Blob {
     const dataBytes = encoder.encode(entry.content);
     const crc = crc32(dataBytes);
 
-    // Local file header (30 bytes + filename)
     const localHeader = new ArrayBuffer(30 + nameBytes.length);
     const lv = new DataView(localHeader);
-    lv.setUint32(0, 0x04034b50, true); // Signature
-    lv.setUint16(4, 20, true); // Version needed
-    lv.setUint16(6, 0x0800, true); // UTF-8 flag
-    lv.setUint16(8, 0, true); // Compression: 0 = store
-    lv.setUint16(10, 0, true); // Mod time
-    lv.setUint16(12, 0x5421, true); // Mod date
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, 0, true);
+    lv.setUint16(12, 0x5421, true);
     lv.setUint32(14, crc, true);
     lv.setUint32(18, dataBytes.length, true);
     lv.setUint32(22, dataBytes.length, true);
@@ -56,7 +55,6 @@ export function createZipBlob(entries: ZipEntryInput[]): Blob {
     const localBytes = new Uint8Array(localHeader);
     localChunks.push(localBytes, dataBytes);
 
-    // Central directory header (46 bytes + filename)
     const centralHeader = new ArrayBuffer(46 + nameBytes.length);
     const cv = new DataView(centralHeader);
     cv.setUint32(0, 0x02014b50, true);
@@ -105,73 +103,70 @@ export function createZipBlob(entries: ZipEntryInput[]): Blob {
 
 export function downloadMpiZipPackage() {
   const storyboardMd = `# STORYBOARD MPI – ENGLISH IS FUN (SIMPLE PAST TENSE)
-Identitas: Bahasa Inggris Kelas VIII SMP | Tema: Time Travel Adventure – Let's Explore the Past!
+Subject: English Grade 8 SMP | Theme: Time Travel Adventure – Let's Explore the Past!
 Designed by Azmi Viptian | SMPN 5 Jember
 
 ## PAGE 01: Opening Screen – Welcome to English Is Fun
-- Tujuan: Memperkenalkan judul MPI, tema Time Travel Adventure, dan karakter pemandu 3D.
-- Materi: Simple Past Tense – Let's Explore the Past!
-- Tampilan 3D: Portal Mesin Waktu 3D, jam berputar, karakter siswa SMP 3D konsisten, tombol 3D START, ABOUT, EXIT/RESET.
-- Aktivitas: Menekan START, membuka ABOUT/Panduan, mengatur Musik & Suara.
-- Audio & Feedback: Musik latar petualangan ceria & efek klik tombol taktil.
+- Objective: Introduce the MPI title, Time Travel Adventure theme, and 3D explorer guide character.
+- Content: Simple Past Tense – Let's Explore the Past!
+- 3D Visuals: 3D Time Machine portal, spinning clock, consistent 3D student guide, tactile START, ABOUT, and EXIT buttons.
+- Activity: Click START, open ABOUT/Guide, toggle Music & Sound FX.
 
 ## PAGE 02: Learning Objectives – Get Ready to Explore
-- Tujuan: Siswa memahami 10 tujuan pembelajaran dan peta perjalanan 10 tahap.
-- Aktivitas: Mengklik peta perjalanan belajar & membaca petunjuk penggunaan MPI.
+- Objective: Understand the 10 learning objectives and the 10-stage journey map.
+- Activity: Explore the journey map and read the student instructions.
 
-## PAGE 03: Let's Explore – Discover the Past (Apersepsi)
-- Tujuan: Pembelajaran Berkesadaran & Bermakna sebelum masuk rumus tata bahasa.
-- Aktivitas: Menonton animasi interaktif 36 detik aktivitas kemarin dan menjawab 3 pertanyaan pemantik.
+## PAGE 03: Let's Explore – Discover the Past (Warm-Up)
+- Objective: Mindful and meaningful learning before introducing grammar formulas.
+- Activity: Watch the 36-second interactive story animation and answer 3 warm-up questions.
 
 ## PAGE 04: Let's Learn – What is Simple Past Tense?
-- Tujuan: Memahami definisi ("An action that happened in the past") dan 3 contoh kalimat utama.
-- Contoh: I played football yesterday. | She ate ice cream last week. | They went to Bali last year.
-- Audio: Pengucapan Bahasa Inggris tiap kalimat.
+- Objective: Understand the definition ("An action that happened in the past") and 3 core examples.
+- Examples: I played football yesterday. | She ate ice cream last week. | They went to Bali last year.
 
 ## PAGE 05: Grammar Zone – The Form
-- Tujuan: Memahami pola kalimat positif (Subject + Verb 2 + Object).
-- Aktivitas: Animasi perubahan Verb 1 -> Verb 2 dan penguji kalimat interaktif.
+- Objective: Understand the positive sentence pattern (Subject + Verb 2 + Object).
+- Activity: Verb 1 -> Verb 2 morphing animation and live subject tester.
 
 ## PAGE 06: Verb Adventure – Regular & Irregular Verbs
-- Tujuan: Membedakan Regular Verbs (Play->Played, Watch->Watched, Visit->Visited) dan Irregular Verbs (Go->Went, See->Saw, Take->Took).
-- Aktivitas: Kartu 3D interaktif + audio pengucapan + latihan cepat mencocokkan.
+- Objective: Distinguish Regular Verbs (Play->Played, Watch->Watched, Visit->Visited) and Irregular Verbs (Go->Went, See->Saw, Take->Took).
+- Activity: Interactive 3D cards + pronunciation audio + quick matching check.
 
 ## PAGE 07: Time Expressions – Time Detective Lab
-- Tujuan: Menguasai keterangan waktu lampau (Yesterday, Last week, Last month, Last year, In the past).
-- Aktivitas: Kalender animasi & tantangan memilih keterangan waktu.
+- Objective: Master past time expressions (Yesterday, Last week, Last month, Last year, In the past).
+- Activity: Animated calendar & quick time picker check.
 
 ## PAGE 08: Negative & Question – Sentence Builder Lab
-- Tujuan: Menguasai kalimat negatif (Subject + did not / didn't + Verb 1) dan tanya (Did + Subject + Verb 1 + Object?) beserta jawaban singkat (Yes, I did. / No, I didn't.).
-- Aktivitas: Transformer kalimat otomatis (Positif <-> Negatif <-> Tanya).
+- Objective: Master negative (Subject + did not / didn't + Verb 1) and interrogative (Did + Subject + Verb 1 + Object?) patterns with short answers (Yes, I did. / No, I didn't.).
+- Activity: Live sentence transformer (Positive <-> Negative <-> Question).
 
-## PAGE 09: Game Zone – Let's Play! (5 Permainan Wajib)
-1. Game 1 – Verb Matching (Pecah Balon / Pasangan Kartu)
+## PAGE 09: Game Zone – Let's Play! (5 Interactive Games)
+1. Game 1 – Verb Matching (Balloon Pair Match)
 2. Game 2 – Regular or Irregular? (Group Sort)
 3. Game 3 – Complete the Sentence
 4. Game 4 – Time Detective
 5. Game 5 – Sentence Builder (Lego Sentences)
 
 ## PAGE 10: Evaluation, Reflection & Closing
-- Evaluasi 20 soal pilihan ganda (3 Definition/Examples, 3 Form, 3 Regular, 3 Irregular, 3 Time Expressions, 5 Negative & Question).
-- Rumus Nilai: (Jawaban Benar / 20) x 100.
-- Refleksi Pembelajaran Mendalam, Penghargaan (Bronze/Silver/Gold Star & Explorer Trophy), Sertifikat, dan motivasi "Keep Learning and Practice! You Can Do It!".
+- 20-question multiple-choice evaluation (3 Definition/Examples, 3 Form, 3 Regular, 3 Irregular, 3 Time Expressions, 5 Negative & Question).
+- Score Formula: (Correct Answers / 20) x 100.
+- Deep learning reflection, awards (Bronze/Silver/Gold Star & Explorer Trophy), printable certificate, and motivation: "Keep Learning and Practice! You Can Do It!".
 `;
 
-  const userGuideMd = `# PANDUAN PENGGUNAAN MPI – ENGLISH IS FUN
-Mata Pelajaran: Bahasa Inggris Kelas VIII SMP
-Materi: Simple Past Tense (Let's Explore the Past!)
-Perancang: Azmi Viptian – SMPN 5 Jember
+  const userGuideMd = `# USER GUIDE – ENGLISH IS FUN (SIMPLE PAST TENSE)
+Subject: English Grade 8 SMP
+Designed by Azmi Viptian – SMPN 5 Jember
 
-## Petunjuk untuk Siswa
-1. Mulai dari Halaman 01 dan klik tombol START untuk memasuki Peta Petualangan.
-2. Ikuti setiap halaman secara berurutan (Page 01 - Page 10) atau gunakan peta navigasi di bagian atas/drawer.
-3. Klik ikon Speaker pada kata kerja dan contoh kalimat untuk mendengarkan pengucapan Bahasa Inggris.
-4. Selesaikan seluruh 5 Permainan Edukatif di Game Zone untuk mengumpulkan bintang.
-5. Kerjakan Evaluasi 20 Soal dengan teliti. Nilai akhir dan sertifikat akan muncul setelah ke-20 soal selesai dijawab.
+## Student Instructions
+1. Start on Page 01 and click START to enter the Adventure Map.
+2. Follow Pages 01 to 10 in order or jump directly using the top Map bar.
+3. Click the Listen / Speaker icon on verbs and sentences to hear English pronunciation.
+4. Complete all 5 Interactive Games in the Game Zone to earn Explorer Stars.
+5. Finish the 20-Question Final Evaluation carefully. Your final score and certificate unlock once all 20 questions are completed.
 
-## Petunjuk Menjalankan Offline
-- File ENGLISH_IS_FUN_OFFLINE_REFERENCE.html di dalam paket ZIP ini dapat langsung dibuka dengan browser modern (Chrome, Edge, Firefox) tanpa koneksi internet.
-- Untuk menjalankan versi aplikasi web interaktif penuh secara lokal: jalankan \`npm install && npm run build\` lalu buka folder \`dist\` melalui server lokal (\`npx vite preview\`).
+## Running Offline
+- Open ENGLISH_IS_FUN_OFFLINE_REFERENCE.html in any modern browser (Chrome, Edge, Firefox) without an internet connection.
+- To run the full interactive web app locally: run \`npm install && npm run build\` and preview the \`dist\` folder with \`npx vite preview\`.
 `;
 
   const offlineHtml = `<!DOCTYPE html>
@@ -194,7 +189,7 @@ Perancang: Azmi Viptian – SMPN 5 Jember
 <body>
   <div class="wrap">
     <span class="badge">ENGLISH IS FUN · SIMPLE PAST TENSE</span>
-    <h1>Let's Explore the Past! (Ringkasan Materi Kelas VIII SMP)</h1>
+    <h1>Let's Explore the Past! (Grade 8 Study Summary)</h1>
     <div class="navy">
       <strong>Definition:</strong> An action that happened in the past.<br/>
       <strong>Formula (+):</strong> Subject + Verb 2 + Object<br/>
@@ -236,7 +231,7 @@ Perancang: Azmi Viptian – SMPN 5 Jember
       </div>
     </div>
     <p><strong>Motivation:</strong> Keep Learning and Practice! You Can Do It!</p>
-    <footer>Designed by Azmi Viptian · SMPN 5 Jember · Bahasa Inggris Kelas VIII</footer>
+    <footer>Designed by Azmi Viptian · SMPN 5 Jember · Grade 8 English</footer>
   </div>
 </body>
 </html>`;
@@ -248,7 +243,7 @@ Perancang: Azmi Viptian – SMPN 5 Jember
     {
       name: 'README.txt',
       content:
-        'ENGLISH IS FUN - Simple Past Tense (MPI Kelas VIII SMP)\nDesigned by Azmi Viptian | SMPN 5 Jember\n\nBuka ENGLISH_IS_FUN_OFFLINE_REFERENCE.html untuk ringkasan materi offline, atau baca documentation/storyboard.md dan documentation/user_guide.md.',
+        'ENGLISH IS FUN - Simple Past Tense (Grade 8 SMP)\nDesigned by Azmi Viptian | SMPN 5 Jember\n\nOpen ENGLISH_IS_FUN_OFFLINE_REFERENCE.html for the offline summary sheet, or read documentation/storyboard.md and documentation/user_guide.md.',
     },
   ]);
 

@@ -88,7 +88,7 @@ export const Page08NegativeQuestion: React.FC<Page08NegativeQuestionProps> = ({ 
     <div className="space-y-6 animate-pop-in">
       <GuideHelper
         messageEn="Golden Rule! After DID or DID NOT (didn't), always use Verb 1 — never Verb 2!"
-        messageId="Aturan Emas! Setelah kata did atau did not (didn't), kata kerja HARUS kembali ke Verb 1. Perhatikan perubahan bentuknya di bawah ini!"
+        tipEn="Switch between Positive, Negative, and Question below to see how Verb 2 changes back to Verb 1."
       />
 
       {/* Two Core Formula Cards */}
@@ -96,7 +96,7 @@ export const Page08NegativeQuestion: React.FC<Page08NegativeQuestionProps> = ({ 
         <div className="panel-navy-3d rounded-3xl p-6 text-white space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-amber-300">Negative Sentence (-)</h2>
-            <span className="text-xs font-semibold text-sky-200">Kalimat Negatif</span>
+            <span className="text-xs font-semibold text-sky-200">Did Not / Didn&apos;t</span>
           </div>
           <div className="rounded-2xl bg-slate-950/50 border border-sky-400/40 p-4 text-center">
             <p className="text-base sm:text-lg font-bold">
@@ -105,14 +105,14 @@ export const Page08NegativeQuestion: React.FC<Page08NegativeQuestionProps> = ({ 
             </p>
           </div>
           <p className="text-sm text-sky-100">
-            Example: <strong>I did not play football.</strong> (atau <em>I didn&apos;t play football.</em>)
+            Example: <strong>I did not play football.</strong> (or <em>I didn&apos;t play football.</em>)
           </p>
         </div>
 
         <div className="panel-navy-3d rounded-3xl p-6 text-white space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-amber-300">Interrogative Sentence (?)</h2>
-            <span className="text-xs font-semibold text-sky-200">Kalimat Tanya</span>
+            <span className="text-xs font-semibold text-sky-200">Yes/No Question</span>
           </div>
           <div className="rounded-2xl bg-slate-950/50 border border-sky-400/40 p-4 text-center">
             <p className="text-base sm:text-lg font-bold">
@@ -135,7 +135,7 @@ export const Page08NegativeQuestion: React.FC<Page08NegativeQuestionProps> = ({ 
               Interactive Sentence Transformer
             </h3>
             <p className="text-xs sm:text-sm text-slate-600">
-              Pilih kalimat, lalu ubah antara Positif (+), Negatif (-), dan Tanya (?)!
+              Pick a sentence, then switch between Positive (+), Negative (-), and Question (?)!
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -208,9 +208,9 @@ export const Page08NegativeQuestion: React.FC<Page08NegativeQuestionProps> = ({ 
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
               <p className="text-xs font-bold text-slate-500">
-                {mode === 'positive' && 'Kalimat Positif: Menggunakan Verb 2'}
-                {mode === 'negative' && `Kalimat Negatif: "did not" muncul → "${sample.v2}" kembali ke Verb 1 "${sample.v1}"`}
-                {mode === 'question' && `Kalimat Tanya: "Did" di depan → "${sample.v2}" kembali ke Verb 1 "${sample.v1}"`}
+                {mode === 'positive' && 'Positive Sentence: Uses Verb 2'}
+                {mode === 'negative' && `Negative Sentence: "did not" appears → "${sample.v2}" returns to Verb 1 "${sample.v1}"`}
+                {mode === 'question' && `Question Form: "Did" comes first → "${sample.v2}" returns to Verb 1 "${sample.v1}"`}
               </p>
               <p className="text-2xl sm:text-3xl font-bold text-slate-900">
                 {mode === 'positive' && (
@@ -289,8 +289,8 @@ export const Page08NegativeQuestion: React.FC<Page08NegativeQuestionProps> = ({ 
           <div className="rounded-2xl bg-amber-50 border border-amber-300 p-3 flex items-start gap-2.5 text-xs sm:text-sm text-amber-950">
             <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <span>
-              <strong>Perhatian:</strong> Jangan tulis <em>&ldquo;I did not played&rdquo;</em> atau{' '}
-              <em>&ldquo;Did you played?&rdquo;</em>. Setelah <strong>did / didn&apos;t</strong>, selalu pakai{' '}
+              <strong>Watch Out:</strong> Never write <em>&ldquo;I did not played&rdquo;</em> or{' '}
+              <em>&ldquo;Did you played?&rdquo;</em>. After <strong>did / didn&apos;t</strong>, always use{' '}
               <strong>Verb 1 ({sample.v1})</strong>!
             </span>
           </div>
@@ -306,7 +306,7 @@ export const Page08NegativeQuestion: React.FC<Page08NegativeQuestionProps> = ({ 
           }}
           className="btn-3d btn-3d-orange px-6 py-3 rounded-2xl text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
         >
-          <span>Masuk ke Game Zone (5 Permainan!)</span>
+          <span>Enter Game Zone (5 Games!)</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

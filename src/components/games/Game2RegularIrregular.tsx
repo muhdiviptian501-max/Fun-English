@@ -56,7 +56,7 @@ export const Game2RegularIrregular: React.FC<Game2Props> = ({ onComplete }) => {
       setCorrectCount((c) => c + 1);
       setFeedback({
         ok: true,
-        text: `Benar! "${currentCard.v1} → ${currentCard.v2}" adalah ${
+        text: `Correct! "${currentCard.v1} → ${currentCard.v2}" is a ${
           target === 'regular' ? 'Regular Verb' : 'Irregular Verb'
         }.`,
       });
@@ -64,8 +64,8 @@ export const Game2RegularIrregular: React.FC<Game2Props> = ({ onComplete }) => {
       soundEngine.playWrong();
       setFeedback({
         ok: false,
-        text: `Ups! "${currentCard.v1} → ${currentCard.v2}" sebenarnya termasuk ${
-          currentCard.category === 'regular' ? 'Regular Verb (+ed)' : 'Irregular Verb (berubah khusus)'
+        text: `Oops! "${currentCard.v1} → ${currentCard.v2}" is actually ${
+          currentCard.category === 'regular' ? 'a Regular Verb (+ed)' : 'an Irregular Verb (special form)'
         }.`,
       });
     }
@@ -107,13 +107,13 @@ export const Game2RegularIrregular: React.FC<Game2Props> = ({ onComplete }) => {
             Game 2: Regular or Irregular? (Group Sort)
           </h3>
           <p className="text-xs sm:text-sm text-slate-600">
-            Petunjuk: Tarik kartu kata kerja (atau klik keranjang tujuan) ke kelompok{' '}
-            <strong>Regular Verbs</strong> atau <strong>Irregular Verbs</strong>! (10 kata kerja)
+            Instructions: Drag the verb card (or click the target basket) into{' '}
+            <strong>Regular Verbs</strong> or <strong>Irregular Verbs</strong>! (10 verbs)
           </p>
         </div>
         <div className="flex items-center gap-3">
           <span className="font-mono-num text-sm font-bold text-sky-800">
-            Kartu: {Math.min(index + 1, deck.length)}/{deck.length} · Skor: {score}
+            Card: {Math.min(index + 1, deck.length)}/{deck.length} · Score: {score}
           </span>
           <button
             type="button"
@@ -121,7 +121,7 @@ export const Game2RegularIrregular: React.FC<Game2Props> = ({ onComplete }) => {
             className="btn-3d btn-3d-white px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Ulangi</span>
+            <span>Replay</span>
           </button>
         </div>
       </div>
@@ -148,7 +148,7 @@ export const Game2RegularIrregular: React.FC<Game2Props> = ({ onComplete }) => {
               className="panel-gold-3d rounded-3xl px-8 py-5 text-center cursor-grab active:cursor-grabbing select-none animate-pop-in"
             >
               <p className="text-xs font-bold text-amber-900 uppercase">
-                Tarik atau Pilih Kelompoknya
+                Drag or Click a Basket
               </p>
               <p className="text-2xl sm:text-3xl font-bold text-slate-950 capitalize mt-1">
                 {currentCard.v1} → {currentCard.v2}
@@ -170,7 +170,7 @@ export const Game2RegularIrregular: React.FC<Game2Props> = ({ onComplete }) => {
             >
               <div>
                 <p className="text-lg font-bold">Regular Verbs (+ed)</p>
-                <p className="text-xs text-sky-100">Klik atau letakkan di sini</p>
+                <p className="text-xs text-sky-100">Click or drop here</p>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {regularBucket.map((v) => (
@@ -195,8 +195,8 @@ export const Game2RegularIrregular: React.FC<Game2Props> = ({ onComplete }) => {
               className="btn-3d btn-3d-orange p-5 rounded-3xl text-left space-y-3 cursor-pointer min-h-[150px]"
             >
               <div>
-                <p className="text-lg font-bold">Irregular Verbs (Khusus)</p>
-                <p className="text-xs text-orange-100">Klik atau letakkan di sini</p>
+                <p className="text-lg font-bold">Irregular Verbs (Special)</p>
+                <p className="text-xs text-orange-100">Click or drop here</p>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {irregularBucket.map((v) => (
@@ -225,18 +225,18 @@ export const Game2RegularIrregular: React.FC<Game2Props> = ({ onComplete }) => {
           </div>
           <div className="inline-flex items-center gap-2 text-emerald-300 font-bold text-sm">
             <CheckCircle2 className="w-5 h-5" />
-            <span>Misi 2 Selesai!</span>
+            <span>Mission 2 Complete!</span>
           </div>
-          <h4 className="text-2xl font-bold">Skor Akhir: {score} / 100</h4>
+          <h4 className="text-2xl font-bold">Final Score: {score} / 100</h4>
           <p className="text-xs sm:text-sm text-sky-200">
-            Kamu mengelompokkan {correctCount} dari {deck.length} kata kerja dengan benar!
+            You sorted {correctCount} out of {deck.length} verbs correctly!
           </p>
           <button
             type="button"
             onClick={handleRestart}
             className="btn-3d btn-3d-orange px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
           >
-            Main Lagi
+            Play Again
           </button>
         </div>
       )}
