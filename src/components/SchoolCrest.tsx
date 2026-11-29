@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React from 'react';
 
 interface SchoolCrestProps {
   customLogoUrl?: string | null;
@@ -6,11 +6,6 @@ interface SchoolCrestProps {
 }
 
 export const SchoolCrest: React.FC<SchoolCrestProps> = ({ customLogoUrl, size = 'md' }) => {
-  const rawId = useId();
-  const uid = rawId.replace(/:/g, '');
-  const shieldBgId = `shieldBg-${uid}`;
-  const goldTrimId = `goldTrim-${uid}`;
-
   const dims =
     size === 'sm' ? 'w-9 h-9' : size === 'lg' ? 'w-16 h-16' : 'w-11 h-11';
 
@@ -35,28 +30,23 @@ export const SchoolCrest: React.FC<SchoolCrestProps> = ({ customLogoUrl, size = 
       title="SMPN 5 Jember"
     >
       <svg viewBox="0 0 80 88" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-        <defs>
-          <linearGradient id={shieldBgId} x1="12" y1="6" x2="68" y2="82" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#1E40AF" />
-            <stop offset="100%" stopColor="#0F2544" />
-          </linearGradient>
-          <linearGradient id={goldTrimId} x1="0" y1="0" x2="80" y2="88" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FDE68A" />
-            <stop offset="50%" stopColor="#F59E0B" />
-            <stop offset="100%" stopColor="#B45309" />
-          </linearGradient>
-        </defs>
-        {/* Outer Gold Shield */}
+        {/* Outer Gold Shield (solid deterministic fill, no defs/id dependencies) */}
         <path
           d="M40 4L72 15V43C72 62.5 57.5 76.8 40 84C22.5 76.8 8 62.5 8 43V15L40 4Z"
-          fill={`url(#${goldTrimId})`}
+          fill="#F59E0B"
           stroke="#B45309"
-          strokeWidth="1"
+          strokeWidth="1.5"
         />
         {/* Inner Navy Shield */}
         <path
           d="M40 8.5L67.5 18V42.5C67.5 59.5 54.8 72.2 40 78.8C25.2 72.2 12.5 59.5 12.5 42.5V18L40 8.5Z"
-          fill={`url(#${shieldBgId})`}
+          fill="#0F294D"
+        />
+        {/* Upper Highlight Accent */}
+        <path
+          d="M40 10.5L65 19V34H15V19L40 10.5Z"
+          fill="#1D4ED8"
+          opacity="0.45"
         />
         {/* Star at Top */}
         <path
@@ -70,16 +60,16 @@ export const SchoolCrest: React.FC<SchoolCrestProps> = ({ customLogoUrl, size = 
         />
         <path d="M40 41V56.5" stroke="#1E40AF" strokeWidth="2" strokeLinecap="round" />
         {/* Ribbon Label */}
-        <rect x="17" y="59" width="46" height="12" rx="4" fill="#F59E0B" stroke="#FEF3C7" strokeWidth="1.2" />
+        <rect x="16" y="59" width="48" height="12.5" rx="4" fill="#FBBF24" stroke="#FEF3C7" strokeWidth="1.2" />
         <text
           x="40"
           y="67.5"
           textAnchor="middle"
           fill="#0F2544"
-          fontSize="6.8"
+          fontSize="6.6"
           fontWeight="800"
-          fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
-          letterSpacing="0.3"
+          fontFamily="Arial, Helvetica, sans-serif"
+          letterSpacing="0.2"
         >
           SMPN 5 JEMBER
         </text>

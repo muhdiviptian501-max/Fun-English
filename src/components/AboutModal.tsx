@@ -84,7 +84,8 @@ export const AboutModal: React.FC<AboutModalProps> = ({
           <div>
             <p className="text-sm font-bold text-slate-900">SMPN 5 Jember School Logo</p>
             <p className="text-xs text-slate-600">
-              Use the built-in crest or upload your official school logo image (PNG/JPG).
+              Use the built-in crest or upload your school logo image (PNG/JPG). Uploaded images
+              are saved locally in this browser for the current site URL.
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
