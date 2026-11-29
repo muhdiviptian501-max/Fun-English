@@ -1,12 +1,18 @@
 // Single Source of Truth for ENGLISH IS FUN – Simple Past Tense MPI
+import heroAdventureImg from '../assets/images/hero_time_adventure_1795918435879.jpg';
+import guideBoyImg from '../assets/images/guide_boy_portrait_1795918434798.jpg';
+import footballSceneImg from '../assets/images/scene_football_past_1795918435820.jpg';
+import iceCreamSceneImg from '../assets/images/scene_icecream_past_1795918435389.jpg';
+import baliSceneImg from '../assets/images/scene_bali_past_1795918436290.jpg';
+import explorerTrophyImg from '../assets/images/award_explorer_trophy_1795918436143.jpg';
 
 export const ASSETS = {
-  heroAdventure: '/src/assets/images/hero_time_adventure_1795918435879.jpg',
-  guideBoy: '/src/assets/images/guide_boy_portrait_1795918434798.jpg',
-  footballScene: '/src/assets/images/scene_football_past_1795918435820.jpg',
-  iceCreamScene: '/src/assets/images/scene_icecream_past_1795918435389.jpg',
-  baliScene: '/src/assets/images/scene_bali_past_1795918436290.jpg',
-  explorerTrophy: '/src/assets/images/award_explorer_trophy_1795918436143.jpg',
+  heroAdventure: heroAdventureImg,
+  guideBoy: guideBoyImg,
+  footballScene: footballSceneImg,
+  iceCreamScene: iceCreamSceneImg,
+  baliScene: baliSceneImg,
+  explorerTrophy: explorerTrophyImg,
 } as const;
 
 export interface JourneyStop {
