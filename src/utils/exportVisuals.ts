@@ -1,4 +1,5 @@
 // Pure HTML5 Canvas PNG & CSV Exporters for Certificates and Student Quiz Recap
+import type { StudentActivityRecord } from '../types/activity';
 
 export interface StudentRecapRecord {
   id: string;
@@ -425,4 +426,239 @@ export async function downloadRecapPng(
       triggerBlobDownload(blob, 'ENGLISH_IS_FUN_Student_Recap.png');
     }
   }, 'image/png');
+}
+
+export function downloadAllActivitiesCsv(records: StudentActivityRecord[]) {
+  const header = [
+    'No',
+    'Student Name',
+    'Class',
+    'Pages Visited',
+    'Game 1: Verb Match (Score)',
+    'Game 1 Stars',
+    'Game 2: Reg/Irreg (Score)',
+    'Game 2 Stars',
+    'Game 3: Complete Sentence (Score)',
+    'Game 3 Stars',
+    'Game 4: Time Detective (Score)',
+    'Game 4 Stars',
+    'Game 5: Sentence Builder (Score)',
+    'Game 5 Stars',
+    'Games Completed',
+    'Total Game Stars',
+    'Final Quiz Score',
+    'Final Quiz Correct',
+    'Award Tier',
+    'Topic Breakdown',
+    'Reflections Checked',
+    'Past Story Task',
+    'Last Updated',
+  ];
+
+  const escapeCsv = (val: string | number | null | undefined) => {
+    const str = String(val ?? '-');
+    if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+  };
+
+  const rows = records.map((r, idx) => {
+    const g = (id: number) => r.games?.[id];
+    return [
+      idx + 1,
+      r.studentName,
+      r.studentClass || '-',
+      `${r.completedPages?.length ?? 1}/10`,
+      g(1)?.completed ? g(1).score : '-',
+      g(1)?.completed ? g(1).stars : 0,
+      g(2)?.completed ? g(2).score : '-',
+      g(2)?.completed ? g(2).stars : 0,
+      g(3)?.completed ? g(3).score : '-',
+      g(3)?.completed ? g(3).stars : 0,
+      g(4)?.completed ? g(4).score : '-',
+      g(4)?.completed ? g(4).stars : 0,
+      g(5)?.completed ? g(5).score : '-',
+      g(5)?.completed ? g(5).stars : 0,
+      `${r.gamesCompleted}/5`,
+      `${r.totalGameStars}/15`,
+      r.finalQuizScore !== null ? r.finalQuizScore : 'Not Finished',
+      r.finalQuizCorrect !== null ? `${r.finalQuizCorrect}/${r.finalQuizTotal}` : '-',
+      r.awardTier || '-',
+      r.topicSummary || '-',
+      `${r.reflectionsCount ?? 0}/4`,
+      r.pastStory || '-',
+      r.updatedAt,
+    ]
+      .map(escapeCsv)
+      .join(',');
+  });
+
+  const csvContent = '\uFEFF' + [header.join(','), ...rows].join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  triggerBlobDownload(blob, 'ENGLISH_IS_FUN_All_Student_Activities.csv');
+}
+
+export async function downloadAllActivitiesPng(
+  records: StudentActivityRecord[],
+  customLogoUrl?: string | null
+) {
+  const rowHeight = 58;
+  const headerHeight = 205;
+  const tableHeaderHeight = 56;
+  const footerHeight = 90;
+  const visibleRows = records.slice(0, 35);
+  const width = 1720;
+  const height = Math.max(
+    540,
+    headerHeight + tableHeaderHeight + visibleRows.length * rowHeight + footerHeight
+  );
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  ctx.fillStyle = '#F1F7FF';
+  ctx.fillRect(0, 0, width, height);
+
+  drawRoundedRect(ctx, 36, 30, width - 72, 134, 22);
+  ctx.fillStyle = '#0F294D';
+  ctx.fill();
+
+  const logoImg = await loadImage(customLogoUrl || OFFICIAL_SCHOOL_LOGO);
+  drawRoundedRect(ctx, 58, 48, 96, 96, 16);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  if (logoImg) {
+    ctx.save();
+    drawRoundedRect(ctx, 63, 53, 86, 86, 12);
+    ctx.clip();
+    ctx.drawImage(logoImg, 63, 53, 86, 86);
+    ctx.restore();
+  }
+
+  ctx.fillStyle = '#FCD34D';
+  ctx.font = 'bold 20px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('ENGLISH IS FUN · TEACHER ADMIN COLLECTOR', 178, 82);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = 'bold 36px "Fredoka", "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillText('Complete Student Activities & Scores Report', 178, 128);
+
+  const quizDone = records.filter((r) => r.finalQuizScore !== null);
+  const avgQuiz =
+    quizDone.length > 0
+      ? Math.round(
+          quizDone.reduce((s, r) => s + (r.finalQuizScore ?? 0), 0) / quizDone.length
+        )
+      : 0;
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#BAE6FD';
+  ctx.font = 'bold 21px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillText(
+    `Students: ${records.length}  |  Quiz Done: ${quizDone.length}  |  Avg Quiz: ${avgQuiz}/100`,
+    width - 64,
+    112
+  );
+
+  // Table Header
+  const tableTop = 190;
+  drawRoundedRect(ctx, 36, tableTop, width - 72, tableHeaderHeight, 12);
+  ctx.fillStyle = '#1E40AF';
+  ctx.fill();
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = 'bold 18px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('No', 54, tableTop + 35);
+  ctx.fillText('Student Name', 108, tableTop + 35);
+  ctx.fillText('Class', 390, tableTop + 35);
+  ctx.fillText('Pages', 485, tableTop + 35);
+  ctx.fillText('G1', 585, tableTop + 35);
+  ctx.fillText('G2', 685, tableTop + 35);
+  ctx.fillText('G3', 785, tableTop + 35);
+  ctx.fillText('G4', 885, tableTop + 35);
+  ctx.fillText('G5', 985, tableTop + 35);
+  ctx.fillText('Stars', 1090, tableTop + 35);
+  ctx.fillText('Quiz', 1210, tableTop + 35);
+  ctx.fillText('Award / Status', 1345, tableTop + 35);
+
+  const fmtGame = (rec: StudentActivityRecord, gid: number) => {
+    const g = rec.games?.[gid];
+    return g?.completed ? `${g.score} (${g.stars}★)` : '-';
+  };
+
+  visibleRows.forEach((rec, i) => {
+    const y = tableTop + tableHeaderHeight + i * rowHeight;
+    ctx.fillStyle = i % 2 === 0 ? '#FFFFFF' : '#F8FAFC';
+    ctx.fillRect(36, y, width - 72, rowHeight);
+
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(36, y + rowHeight);
+    ctx.lineTo(width - 36, y + rowHeight);
+    ctx.stroke();
+
+    ctx.fillStyle = '#0F2544';
+    ctx.font = 'bold 17px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillText(String(i + 1), 54, y + 36);
+    ctx.fillText(rec.studentName, 108, y + 36, 265);
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 17px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillText(rec.studentClass || '-', 390, y + 36, 80);
+    ctx.fillText(`${rec.completedPages?.length ?? 1}/10`, 485, y + 36);
+
+    ctx.font = '600 16px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#1E293B';
+    ctx.fillText(fmtGame(rec, 1), 585, y + 36, 90);
+    ctx.fillText(fmtGame(rec, 2), 685, y + 36, 90);
+    ctx.fillText(fmtGame(rec, 3), 785, y + 36, 90);
+    ctx.fillText(fmtGame(rec, 4), 885, y + 36, 90);
+    ctx.fillText(fmtGame(rec, 5), 985, y + 36, 90);
+
+    ctx.fillStyle = '#B45309';
+    ctx.fillText(`${rec.totalGameStars}/15`, 1090, y + 36);
+
+    if (rec.finalQuizScore !== null) {
+      ctx.fillStyle = rec.finalQuizScore >= 70 ? '#059669' : '#EA580C';
+      ctx.font = 'bold 18px "JetBrains Mono", monospace';
+      ctx.fillText(`${rec.finalQuizScore}/100`, 1210, y + 36);
+    } else {
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 16px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText('Pending', 1210, y + 36);
+    }
+
+    ctx.fillStyle = '#334155';
+    ctx.font = '600 16px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillText(rec.awardTier || 'In Progress', 1345, y + 36, 325);
+  });
+
+  ctx.fillStyle = '#475569';
+  ctx.font = 'bold 19px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('SMPN 5 Jember · Grade 8 English', 42, height - 34);
+  ctx.textAlign = 'right';
+  ctx.fillText('Designed by Azmi Viptian', width - 42, height - 34);
+
+  canvas.toBlob((blob) => {
+    if (blob) {
+      triggerBlobDownload(blob, 'ENGLISH_IS_FUN_All_Activities_Report.png');
+    }
+  }, 'image/png');
+}
+
+export function downloadSubmissionsJson(
+  records: StudentActivityRecord[],
+  filename = 'ENGLISH_IS_FUN_Backup.json'
+) {
+  const blob = new Blob([JSON.stringify(records, null, 2)], {
+    type: 'application/json;charset=utf-8;',
+  });
+  triggerBlobDownload(blob, filename);
 }

@@ -32,10 +32,20 @@ import {
 interface Page10EvaluationProps {
   studentName: string;
   onChangeStudentName: (name: string) => void;
+  studentClass: string;
+  onChangeStudentClass: (cls: string) => void;
   gameResults: Record<number, GameResult>;
   customLogoUrl: string | null;
   evalScore: number | null;
   onSaveEvalScore: (score: number) => void;
+  onSaveEvalDetails?: (details: {
+    score: number;
+    correctCount: number;
+    topicSummary: string;
+    completedAt: string;
+  }) => void;
+  onSaveReflectionsCount?: (count: number) => void;
+  onSavePastStory?: (story: string) => void;
 }
 
 interface ShuffledQuestion extends EvalQuestion {
@@ -78,10 +88,15 @@ function loadRecapRecords(): StudentRecapRecord[] {
 export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
   studentName,
   onChangeStudentName,
+  studentClass,
+  onChangeStudentClass,
   gameResults,
   customLogoUrl,
   evalScore,
   onSaveEvalScore,
+  onSaveEvalDetails,
+  onSaveReflectionsCount,
+  onSavePastStory,
 }) => {
   const [attemptSeed, setAttemptSeed] = useState(1);
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -161,6 +176,14 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
         return `${cat}: ${catOk}/${catQs.length}`;
       }).join(' | ');
 
+      const completedAtLabel = new Date().toLocaleString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+
       const newRecord: StudentRecapRecord = {
         id: `${Date.now()}`,
         studentName: studentName.trim() || 'Time Explorer (Grade 8 Student)',
@@ -170,13 +193,7 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
         gamesCompleted: completedGamesCount,
         gameStars: totalGameStars,
         awardTier: getAwardTier(finalScore),
-        completedAt: new Date().toLocaleString('en-US', {
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-        }),
+        completedAt: completedAtLabel,
         topicSummary,
       };
 
@@ -186,6 +203,12 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
       setQuizCompleted(true);
       setShowRecapPanel(true);
       onSaveEvalScore(finalScore);
+      onSaveEvalDetails?.({
+        score: finalScore,
+        correctCount: finalCorrect,
+        topicSummary,
+        completedAt: completedAtLabel,
+      });
       soundEngine.playVictory();
       speakEnglish('Congratulations! Keep learning and practice! You can do it!');
     } else {
@@ -226,9 +249,11 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
 
   const toggleReflection = (item: string) => {
     soundEngine.playPop();
-    setReflections((prev) =>
-      prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]
-    );
+    const next = reflections.includes(item)
+      ? reflections.filter((x) => x !== item)
+      : [...reflections, item];
+    setReflections(next);
+    onSaveReflectionsCount?.(next.length);
   };
 
   const hasBronze = quizCompleted || completedGamesCount >= 1;
@@ -548,13 +573,20 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
 
             <div className="text-center space-y-3 py-2">
               <p className="text-sm text-slate-600">This award is proudly presented to:</p>
-              <div className="max-w-md mx-auto no-print">
+              <div className="max-w-lg mx-auto grid grid-cols-1 sm:grid-cols-3 gap-2 no-print">
                 <input
                   type="text"
                   value={studentName}
                   onChange={(e) => handleStudentNameEdit(e.target.value)}
                   placeholder="Enter Full Student Name"
-                  className="w-full text-center px-4 py-2 rounded-xl bg-white border-2 border-amber-300 font-bold text-slate-900 text-lg focus:outline-none focus:border-sky-500"
+                  className="sm:col-span-2 w-full text-center px-4 py-2 rounded-xl bg-white border-2 border-amber-300 font-bold text-slate-900 text-lg focus:outline-none focus:border-sky-500"
+                />
+                <input
+                  type="text"
+                  value={studentClass}
+                  onChange={(e) => onChangeStudentClass(e.target.value)}
+                  placeholder="Class (e.g. 8A)"
+                  className="w-full text-center px-3 py-2 rounded-xl bg-white border-2 border-amber-300 font-bold text-slate-900 text-lg focus:outline-none focus:border-sky-500"
                 />
               </div>
               <p className="text-3xl font-bold text-slate-900">
@@ -640,6 +672,7 @@ export const Page10Evaluation: React.FC<Page10EvaluationProps> = ({
                     if (!myPastStory.trim()) return;
                     soundEngine.playCorrect();
                     setStorySaved(true);
+                    onSavePastStory?.(myPastStory.trim());
                     speakEnglish(myPastStory);
                   }}
                   className="btn-3d btn-3d-blue px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"

@@ -7,6 +7,8 @@ import { soundEngine, speakEnglish } from '../../utils/audio';
 interface Page01OpeningProps {
   studentName: string;
   onChangeStudentName: (name: string) => void;
+  studentClass: string;
+  onChangeStudentClass: (cls: string) => void;
   onStart: () => void;
   onOpenAbout: () => void;
   onResetSession: () => void;
@@ -16,6 +18,8 @@ interface Page01OpeningProps {
 export const Page01Opening: React.FC<Page01OpeningProps> = ({
   studentName,
   onChangeStudentName,
+  studentClass,
+  onChangeStudentClass,
   onStart,
   onOpenAbout,
   onResetSession,
@@ -59,22 +63,40 @@ export const Page01Opening: React.FC<Page01OpeningProps> = ({
               learning games, and win the Time Explorer Trophy!
             </p>
 
-            {/* Optional Explorer Name Input */}
-            <div className="max-w-md">
-              <label
-                htmlFor="explorer-name"
-                className="block text-xs font-bold text-slate-700 mb-1.5"
-              >
-                Explorer Name (for your Final Certificate)
-              </label>
-              <input
-                id="explorer-name"
-                type="text"
-                value={studentName}
-                onChange={(e) => onChangeStudentName(e.target.value)}
-                placeholder="Example: Andi Pratama (Class 8A)"
-                className="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm font-semibold text-slate-900 shadow-inner"
-              />
+            {/* Optional Explorer Name & Class Input */}
+            <div className="max-w-lg grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="sm:col-span-2">
+                <label
+                  htmlFor="explorer-name"
+                  className="block text-xs font-bold text-slate-700 mb-1.5"
+                >
+                  Explorer Name (for Certificate &amp; Teacher Recap)
+                </label>
+                <input
+                  id="explorer-name"
+                  type="text"
+                  value={studentName}
+                  onChange={(e) => onChangeStudentName(e.target.value)}
+                  placeholder="Example: Andi Pratama"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm font-semibold text-slate-900 shadow-inner"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="explorer-class"
+                  className="block text-xs font-bold text-slate-700 mb-1.5"
+                >
+                  Class
+                </label>
+                <input
+                  id="explorer-class"
+                  type="text"
+                  value={studentClass}
+                  onChange={(e) => onChangeStudentClass(e.target.value)}
+                  placeholder="e.g. 8A"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-sm font-semibold text-slate-900 shadow-inner"
+                />
+              </div>
             </div>
 
             {/* Action Buttons: START, ABOUT, EXIT */}
