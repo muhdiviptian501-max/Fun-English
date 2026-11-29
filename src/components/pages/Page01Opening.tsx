@@ -148,30 +148,47 @@ export const Page01Opening: React.FC<Page01OpeningProps> = ({
 
           {/* Right 3D Visual Stage */}
           <div className="lg:col-span-6 relative">
-            <div className="relative rounded-3xl overflow-hidden border-4 border-amber-300 shadow-2xl bg-sky-100 aspect-video lg:aspect-[16/11]">
-              <img
-                src={ASSETS.heroAdventure}
-                alt="3D Cartoon Time Machine Adventure with Junior High School Explorer"
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
-              {/* Animated 3D Clock Gear Dial */}
-              <div className="absolute top-3 right-3 w-14 h-14 rounded-2xl panel-gold-3d flex items-center justify-center animate-float-slow">
-                <Clock className="w-8 h-8 text-amber-900 animate-spin-slow" />
+            <div className="rounded-3xl overflow-hidden border-4 border-amber-300 shadow-2xl bg-slate-900">
+              <div className="relative aspect-video bg-sky-100">
+                <img
+                  src={ASSETS.heroAdventure}
+                  alt="3D Cartoon Time Machine Adventure with Junior High School Explorer"
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+                {/* Animated 3D Clock Gear Dial */}
+                <div className="absolute top-3 right-3 w-14 h-14 rounded-2xl panel-gold-3d flex items-center justify-center animate-float-slow z-10">
+                  <Clock className="w-8 h-8 text-amber-900 animate-spin-slow" />
+                </div>
+
+                {/* Visible Quick Audio Greeting Button */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playPop();
+                    speakEnglish(
+                      "Hi Explorer! I am Raka, your Time Traveller guide. Let's explore Simple Past Tense together!"
+                    );
+                  }}
+                  className="absolute bottom-3 left-3 z-20 btn-3d btn-3d-gold px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <Volume2 className="w-4 h-4 text-slate-900" />
+                  <span>Hear Raka&apos;s Greeting</span>
+                </button>
               </div>
 
-              {/* Quick Audio Greeting Button */}
-              <button
-                type="button"
-                onClick={() => {
-                  soundEngine.playPop();
-                  speakEnglish("Hi Explorer! I am Raka. Ready to explore the past?");
-                }}
-                className="absolute bottom-3 left-3 btn-3d btn-3d-white px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2 cursor-pointer"
-              >
-                <Volume2 className="w-4 h-4 text-sky-700" />
-                <span>Hear Raka&apos;s Greeting</span>
-              </button>
+              {/* Short Description of Raka's Time Traveller Simple Past Tense Adventure */}
+              <div className="bg-gradient-to-r from-[#0d2447] to-[#163a6b] border-t-2 border-amber-300/60 px-4 py-3.5 text-white space-y-1">
+                <p className="text-xs font-bold text-amber-300 uppercase tracking-wider">
+                  Raka&apos;s Time Traveller Mission · Simple Past Tense
+                </p>
+                <p className="text-xs sm:text-sm text-sky-100 leading-relaxed">
+                  Travel back in time with Raka through yesterday, last week, and last year!
+                  Learn how to use <strong className="text-white">Verb 2</strong> in positive
+                  stories and <strong className="text-amber-300">Did / Didn&apos;t + Verb 1</strong>{' '}
+                  to unlock every past-tense mystery.
+                </p>
+              </div>
             </div>
           </div>
         </div>
